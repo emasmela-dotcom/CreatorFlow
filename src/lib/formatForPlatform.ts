@@ -2,6 +2,11 @@
  * Format base content for a specific social platform.
  * Live preview only — never saved to the database.
  */
+function cutAt(text: string, max: number): string {
+  if (text.length <= max) return text
+  return text.slice(0, Math.max(0, max - 3)) + '…'
+}
+
 export function formatForPlatform(
   platformId: string,
   baseContent: string,
@@ -49,7 +54,7 @@ export function formatForPlatform(
         const dotSpacer = '.'.repeat(Math.min(5, 3 + (tags.length % 3)))
         out = `${out}\n\n${dotSpacer}\n\n${tags.join(' ')}`
       }
-      return out
+      return cutAt(out, 2200)
     }
     case 'linkedin': {
       let out = content.replace(/\n{2,}/g, '\n\n')
@@ -60,7 +65,7 @@ export function formatForPlatform(
           .join(' ')
         out = `${out}\n\n${tagLine}`
       }
-      return out
+      return cutAt(out, 3000)
     }
     case 'tiktok': {
       let out = content.replace(/\n{2,}/g, '\n\n')
@@ -71,11 +76,11 @@ export function formatForPlatform(
           .join(' ')
         out = `${out}\n\n${tagLine}`
       }
-      return out
+      return cutAt(out, 2200)
     }
     case 'youtube': {
       const lines = content.split('\n').filter((l) => l.trim())
-      const title = lines[0] || 'Video Title'
+      const title = (lines[0] || 'Video Title').slice(0, 100)
       const description = lines.slice(1).join('\n').trim() || content.trim()
       let out = `TITLE:\n${title}\n\nDESCRIPTION:\n${description}`
       if (hashtags) {
@@ -85,7 +90,7 @@ export function formatForPlatform(
           .join(' ')
         out += `\n\nHASHTAGS:\n${tagLine}`
       }
-      return out
+      return cutAt(out, 5000)
     }
     case 'facebook': {
       let out = content.replace(/\n{3,}/g, '\n\n')
@@ -96,7 +101,7 @@ export function formatForPlatform(
           .join(' ')
         out = `${out}\n\n${tagLine}`
       }
-      return out
+      return cutAt(out, 63206)
     }
     case 'pinterest': {
       let out = content.replace(/\n{2,}/g, ' ')
@@ -186,7 +191,7 @@ export function formatForPlatform(
       const lines = content.split('\n').filter((l) => l.trim())
       const title = (lines[0] || content).slice(0, 300)
       const body = lines.slice(1).join('\n').trim() || content.trim()
-      return `TITLE:\n${title}\n\nPOST:\n${body}`
+      return cutAt(`TITLE:\n${title}\n\nPOST:\n${body}`, 40000)
     }
     case 'tumblr': {
       const lines = content.split('\n').filter((l) => l.trim())
@@ -200,13 +205,13 @@ export function formatForPlatform(
           .join(' ')
         out = `${out}\n\nTAGS:\n${tagLine}`
       }
-      return out
+      return cutAt(out, 10000)
     }
     case 'wordpress': {
       const lines = content.split('\n').filter((l) => l.trim())
       const title = lines[0] || 'Post'
       const body = lines.slice(1).join('\n').trim() || content.trim()
-      return `TITLE:\n${title}\n\nPOST:\n${body}`
+      return cutAt(`TITLE:\n${title}\n\nPOST:\n${body}`, 50000)
     }
     case 'twitch': {
       const lines = content.split('\n').filter((l) => l.trim())
