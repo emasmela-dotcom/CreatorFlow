@@ -23,7 +23,7 @@ async function ensureTable() {
 
 async function loadUser(userId: string) {
   const result = await db.execute({
-    sql: 'SELECT id, email, subscription_tier FROM users WHERE id = ?',
+    sql: 'SELECT id, email, subscription_tier FROM users WHERE id::text = ?',
     args: [userId],
   })
   return result.rows[0] as { id: string; email: string; subscription_tier: string | null } | undefined
@@ -34,7 +34,7 @@ async function listForOwner(ownerId: string) {
     sql: `
       SELECT u.email
       FROM plan_people p
-      JOIN users u ON u.id = p.member_id
+      JOIN users u ON u.id::text = p.member_id
       WHERE p.owner_id = ?
       ORDER BY p.created_at ASC
     `,
