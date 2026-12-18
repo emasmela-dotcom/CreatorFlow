@@ -33,14 +33,7 @@ const nextConfig = {
     ]
   },
   async redirects() {
-    return [
-      // Hide paid pricing page while free-build (banner: Free while we build)
-      {
-        source: '/pricing',
-        destination: '/',
-        permanent: false,
-      },
-    ]
+    return []
   },
   async rewrites() {
     return [

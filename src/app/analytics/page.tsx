@@ -31,7 +31,8 @@ export default function AnalyticsPage() {
     { id: 'discord', label: 'Discord' },
     { id: 'telegram', label: 'Telegram' },
     { id: 'tumblr', label: 'Tumblr' },
-    { id: 'wordpress', label: 'WordPress' }
+    { id: 'wordpress', label: 'WordPress' },
+    { id: 'twitch', label: 'Twitch' }
   ]
 
   const metrics = {

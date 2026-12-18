@@ -233,6 +233,13 @@ function adaptContentForPlatform(content: string, platform: string): string {
         adapted = adapted.substring(0, 49997) + '...'
       }
       break
+
+    case 'twitch':
+      adapted = adapted.replace(/\s+/g, ' ').trim()
+      if (adapted.length > 140) {
+        adapted = adapted.substring(0, 137) + '...'
+      }
+      break
   }
 
   return adapted

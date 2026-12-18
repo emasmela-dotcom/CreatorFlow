@@ -7,7 +7,7 @@ const origin = baseUrl.replace(/\/$/, '')
 
 const title = 'Plans | CreatorFlow365'
 const description =
-  'Starter $9, Creator $49, Business $149. Free while we build. You will not be charged until paid plans go live.'
+  'Starter $9, Essential $19, Creator $49, Professional $79, Business $149. Free while we build. You will not be charged until paid plans go live.'
 
 export const metadata: Metadata = {
   title,

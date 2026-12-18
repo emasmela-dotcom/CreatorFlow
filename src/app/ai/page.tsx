@@ -139,7 +139,7 @@ export default function AIPage() {
             build.
           </p>
           <p className="mt-4 leading-relaxed text-slate-300">
-            I don&apos;t pay for Groq, so I don&apos;t charge you for Groq.
+            CreatorFlow365 doesn&apos;t pay for Groq, so CreatorFlow365 doesn&apos;t charge you for Groq.
           </p>
           <div className="mt-6 rounded-xl border border-blue-900/40 bg-blue-950/30 p-5">
             <p className="text-sm leading-relaxed text-slate-100">

@@ -69,7 +69,7 @@ export async function POST(request: NextRequest) {
 
     const platforms = (Array.isArray(targetPlatforms) && targetPlatforms.length > 0)
       ? targetPlatforms
-      : ['instagram', 'twitter', 'linkedin', 'tiktok', 'youtube', 'facebook', 'pinterest', 'threads', 'snapchat', 'reddit', 'bluesky', 'mastodon', 'discord', 'telegram', 'tumblr', 'wordpress']
+      : ['instagram', 'twitter', 'linkedin', 'tiktok', 'youtube', 'facebook', 'pinterest', 'threads', 'snapchat', 'reddit', 'bluesky', 'mastodon', 'discord', 'telegram', 'tumblr', 'wordpress', 'twitch']
 
     // Ensure table exists (fallback)
     try {
@@ -216,6 +216,13 @@ export async function POST(request: NextRequest) {
           repurposed = `Title: ${originalContent.substring(0, 100)}\n\nContent:\n${originalContent.substring(0, 10000)}`
           formatType = 'article'
           hashtags = '#WordPress #Blogging'
+          characterCount = repurposed.length
+          break
+
+        case 'twitch':
+          repurposed = `Title: ${originalContent.replace(/\s+/g, ' ').trim().substring(0, 140)}`
+          formatType = 'stream-title'
+          hashtags = '#Twitch #Live'
           characterCount = repurposed.length
           break
 

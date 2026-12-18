@@ -40,6 +40,15 @@ export default function SeoSiteFooter({ className = '' }: { className?: string }
         >
           Contact support
         </Link>
+        <span className="text-gray-600" aria-hidden="true">
+          ·
+        </span>
+        <Link
+          href="/pricing"
+          className="inline-block text-sm text-optimist-300 hover:text-optimist-200 transition-colors"
+        >
+          Pricing
+        </Link>
       </nav>
     </footer>
   )

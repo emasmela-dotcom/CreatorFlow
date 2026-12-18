@@ -19,9 +19,7 @@ export default function SelectPlanPage() {
           Free while we build. These prices start when paid plans go live. No charge today.
         </p>
         <p className="mt-4 text-base text-white text-center max-w-2xl mx-auto leading-relaxed">
-          <span className="font-semibold">People</span> = how many humans can log into CreatorFlow.
-          {' '}
-          <span className="font-semibold">Pages</span> = how many social pages you can hook up (Instagram, TikTok, and so on).
+          Starter and Essential are one person. Creator is 2 people on one payment. Professional is 5. Business is more than 5. Each person signs up and gets their own account. They do not share a password, and they do not pay separately.
         </p>
         <div className="mt-12">
           <PlanSelection selectedPlan={selected} onSelectPlan={setSelected} />

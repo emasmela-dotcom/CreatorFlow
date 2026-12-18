@@ -1,7 +1,7 @@
 'use client'
 
 import { Suspense, useState, useEffect, useRef } from 'react'
-import { ArrowLeft, Image, Video, Camera, Link, Calendar, Hash, Instagram, Twitter, Linkedin, Youtube, Save, Send, AlertCircle, Sparkles, FileText, Cloud, AtSign, MessageSquare, BookOpen, Newspaper } from 'lucide-react'
+import { ArrowLeft, Image, Video, Camera, Link, Calendar, Hash, Instagram, Twitter, Linkedin, Youtube, Save, Send, AlertCircle, Sparkles, FileText, Cloud, AtSign, MessageSquare, BookOpen, Newspaper, Tv } from 'lucide-react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import ContentAssistantBot from '@/components/bots/ContentAssistantBot'
 import WriteThisForMe from '@/components/WriteThisForMe'
@@ -104,6 +104,7 @@ function CreatePostInner() {
     { id: 'telegram', name: 'Telegram', icon: Send, color: 'bg-cyan-600' },
     { id: 'tumblr', name: 'Tumblr', icon: BookOpen, color: 'bg-blue-900' },
     { id: 'wordpress', name: 'WordPress', icon: Newspaper, color: 'bg-slate-700' },
+    { id: 'twitch', name: 'Twitch', icon: Tv, color: 'bg-purple-700' },
   ]
 
   const togglePlatform = async (platformId: string) => {
@@ -341,6 +342,11 @@ function CreatePostInner() {
         const title = baseContent.split('\n')[0].slice(0, 100)
         const body = baseContent.slice(0, 50000)
         return `Title: ${title}\n\nContent:\n${body}`
+      }
+      case 'twitch': {
+        const title = baseContent.split('\n')[0].replace(/\s+/g, ' ').trim().slice(0, 140)
+        const note = baseContent.split('\n').slice(1).join(' ').trim().slice(0, 300)
+        return note ? `Title: ${title}\n\nNote:\n${note}` : `Title: ${title}`
       }
       default:
         return normalizedHashtags.length > 0 ? `${baseContent}\n\n${normalizedHashtags.join(' ')}` : baseContent

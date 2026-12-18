@@ -29,37 +29,75 @@ const plans: Plan[] = [
     id: 'starter',
     name: 'Starter',
     price: 9,
-    description: 'For one person starting out.',
+    description: 'One person.',
     features: [
-      'Record, save, come back and change it',
-      '1 person can log in',
-      '3 social pages (Instagram, TikTok, and so on)',
-      '10 Claude writes per day for the whole plan',
+      'One person',
+      'Record/upload',
+      'Save',
+      'Come back and change the original',
+      'Change the format to any of the platforms CreatorFlow supports',
+    ]
+  },
+  {
+    id: 'growth',
+    name: 'Essential',
+    price: 19,
+    description: 'One person. Everything in Starter, plus more.',
+    features: [
+      'Everything in Starter',
+      'Hashtags for each post',
+      'The best time to post each one',
+      'Each finished post stays saved, so you can open it later',
     ]
   },
   {
     id: 'pro',
     name: 'Creator',
     price: 49,
-    description: 'For someone posting for real.',
+    description: 'Everything in Essential. One payment covers 2 creators.',
     popular: true,
     features: [
-      'Everything in Starter',
-      '3 people can log in',
-      '10 social pages (Instagram, TikTok, and so on)',
-      '10 Claude writes per day for the whole plan',
+      'Everything in Essential',
+      'A calendar, so each post can be placed on its best time',
+      'Copy, so the finished post can be taken to that platform',
+      'What to make next',
+      'One payment covers 2 creators',
+      'Each person signs up and gets their own account',
+      'That account is what goes on the plan’s list',
+      'They do not share a password',
+      'They do not pay for their own plan',
+      'A third person cannot be added',
+    ]
+  },
+  {
+    id: 'business',
+    name: 'Professional',
+    price: 79,
+    description: 'Everything in Creator. One payment covers 5 creators.',
+    features: [
+      'Everything in Creator',
+      'One payment covers 5 creators',
+      'The person who pays adds the other four',
+      'Each person signs up and gets their own account',
+      'That account is what goes on the plan’s list',
+      'They do not share a password',
+      'They do not pay for their own plan',
+      'A sixth person cannot be added',
     ]
   },
   {
     id: 'agency',
     name: 'Business',
     price: 149,
-    description: 'For a shop with many pages.',
+    description: 'Everything in Professional. One payment covers more than 5 creators.',
     features: [
-      'Everything in Creator',
-      'As many people as you want can log in',
-      'As many social pages as you want',
-      '10 Claude writes per day for the whole plan',
+      'Everything in Professional',
+      'One payment covers more than 5 creators',
+      'The person who pays adds the others',
+      'Each person signs up and gets their own account',
+      'That account is what goes on the plan’s list',
+      'They do not share a password',
+      'They do not pay for their own plan',
     ]
   }
 ]
@@ -72,7 +110,7 @@ interface PlanSelectionProps {
 
 export default function PlanSelection({ selectedPlan, onSelectPlan, disabled }: PlanSelectionProps) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
       {plans.map((plan) => {
         const isSelected = selectedPlan === plan.id
         const isPopular = plan.popular

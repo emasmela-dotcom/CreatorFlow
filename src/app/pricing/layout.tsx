@@ -5,18 +5,19 @@ const baseUrl =
   'https://www.creatorflow365.com'
 const origin = baseUrl.replace(/\/$/, '')
 
-const title = 'CreatorFlow365'
-const description = 'Free while we build. Paid plans launch later.'
+const title = 'Pricing facts | CreatorFlow365'
+const description =
+  'CreatorFlow365 plan facts next to Buffer, Later, Hootsuite, Jasper, Copy.ai, and Rytr. Prices checked December 15, 2026.'
 
 export const metadata: Metadata = {
   title,
   description,
-  robots: { index: false, follow: false },
-  alternates: { canonical: origin },
+  robots: { index: true, follow: true },
+  alternates: { canonical: `${origin}/pricing` },
   openGraph: {
     title,
     description,
-    url: origin,
+    url: `${origin}/pricing`,
     siteName: 'CreatorFlow365',
     locale: 'en_US',
     type: 'website',

@@ -49,6 +49,15 @@ const PLATFORMS = [
   { id: 'facebook', label: 'Facebook', color: 'bg-indigo-600' },
   { id: 'pinterest', label: 'Pinterest', color: 'bg-orange-600' },
   { id: 'threads', label: 'Threads', color: 'bg-violet-600' },
+  { id: 'snapchat', label: 'Snapchat', color: 'bg-yellow-500' },
+  { id: 'bluesky', label: 'Bluesky', color: 'bg-sky-500' },
+  { id: 'mastodon', label: 'Mastodon', color: 'bg-purple-600' },
+  { id: 'telegram', label: 'Telegram', color: 'bg-cyan-600' },
+  { id: 'discord', label: 'Discord', color: 'bg-indigo-700' },
+  { id: 'reddit', label: 'Reddit', color: 'bg-orange-600' },
+  { id: 'tumblr', label: 'Tumblr', color: 'bg-blue-900' },
+  { id: 'wordpress', label: 'WordPress', color: 'bg-slate-600' },
+  { id: 'twitch', label: 'Twitch', color: 'bg-purple-700' },
 ]
 
 function tagsToInput(tags: Document['tags']): string {
@@ -566,6 +575,24 @@ function DocumentsPageInner() {
       case 'facebook':
         return 63206
       case 'pinterest':
+        return 500
+      case 'snapchat':
+        return 250
+      case 'bluesky':
+        return 300
+      case 'mastodon':
+        return 500
+      case 'telegram':
+        return 4096
+      case 'discord':
+        return 2000
+      case 'reddit':
+        return 40000
+      case 'tumblr':
+        return 10000
+      case 'wordpress':
+        return 50000
+      case 'twitch':
         return 500
       default:
         return undefined

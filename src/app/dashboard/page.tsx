@@ -17,6 +17,7 @@ import MessageBoard from '@/components/MessageBoard'
 import ContentTypesSettings from '@/components/ContentTypesSettings'
 import MoreAiToolsRow from '@/components/MoreAiToolsRow'
 import AiCoachCorner from '@/components/AiCoachCorner'
+import PlanPeople from '@/components/PlanPeople'
 import ClaudeCorner from '@/components/ClaudeCorner'
 import { canUsePaidTools } from '@/lib/aiUsagePolicy'
 import { DRAFT_FORMATS, SAVED_VIDEO, isSampleId, type SampleId } from '@/lib/homepageSample'
@@ -140,6 +141,7 @@ function HashtagResearchUI({ token, onClose }: { token: string, onClose: () => v
             <option value="telegram">Telegram</option>
             <option value="tumblr">Tumblr</option>
             <option value="wordpress">WordPress</option>
+            <option value="twitch">Twitch</option>
           </select>
         </div>
         <div>
@@ -436,6 +438,7 @@ function ContentTemplatesUI({ token, onClose }: { token: string, onClose: () => 
             <option value="telegram">Telegram</option>
             <option value="tumblr">Tumblr</option>
             <option value="wordpress">WordPress</option>
+            <option value="twitch">Twitch</option>
           </select>
           <textarea
             value={content}
@@ -1694,6 +1697,7 @@ export default function Dashboard() {
           
           {activeTab === 'overview' && (
             <div className="space-y-6">
+              {token ? <PlanPeople token={token} /> : null}
               <div className="mb-6 hidden lg:block rounded-2xl bg-gray-800/60 ring-1 ring-optimist-800/50 p-5 border border-gray-700">
                 <h3 className="text-lg font-semibold text-white">Documents workspace</h3>
                 <p className="mt-1 text-sm text-gray-300">

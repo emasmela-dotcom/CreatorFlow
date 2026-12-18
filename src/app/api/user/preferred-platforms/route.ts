@@ -67,7 +67,8 @@ export async function POST(request: NextRequest) {
       'discord',
       'telegram',
       'tumblr',
-      'wordpress'
+      'wordpress',
+      'twitch'
     ]
     const invalidPlatforms = preferredPlatforms.filter((p: string) => !validPlatforms.includes(p.toLowerCase()))
     

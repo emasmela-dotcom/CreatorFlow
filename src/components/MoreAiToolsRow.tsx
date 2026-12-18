@@ -23,7 +23,8 @@ const PLATFORMS = [
   'discord',
   'telegram',
   'tumblr',
-  'wordpress'
+  'wordpress',
+  'twitch'
 ] as const
 
 export default function MoreAiToolsRow({ token, locked = false }: { token: string; locked?: boolean }) {

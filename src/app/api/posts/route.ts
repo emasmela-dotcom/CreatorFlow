@@ -83,7 +83,8 @@ export async function POST(request: NextRequest) {
       'discord',
       'telegram',
       'tumblr',
-      'wordpress'
+      'wordpress',
+      'twitch'
     ]
     if (!validPlatforms.includes(platform.toLowerCase())) {
       return NextResponse.json({ error: 'Invalid platform' }, { status: 400 })

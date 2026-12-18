@@ -25,7 +25,39 @@ export default function AiCoachCorner({ token, open, onOpenChange }: AiCoachCorn
   const [draft, setDraft] = useState('')
   const [platform, setPlatform] = useState('instagram')
   const [hashtags, setHashtags] = useState('')
+  const [about, setAbout] = useState('')
+  const [question, setQuestion] = useState('')
+  const [answer, setAnswer] = useState('')
+  const [asking, setAsking] = useState(false)
+  const [askError, setAskError] = useState('')
   const [mounted, setMounted] = useState(false)
+
+  const ask = async () => {
+    const text = question.trim()
+    if (!text || !token) return
+    setAsking(true)
+    setAskError('')
+    setAnswer('')
+    try {
+      const response = await fetch('/api/ai/ask', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ question: text, about: about.trim() }),
+      })
+      const data = await response.json()
+      if (!response.ok) {
+        throw new Error(data.error || 'Could not answer.')
+      }
+      setAnswer(typeof data.answer === 'string' ? data.answer : '')
+    } catch (err: unknown) {
+      setAskError(err instanceof Error ? err.message : 'Could not answer.')
+    } finally {
+      setAsking(false)
+    }
+  }
 
   useEffect(() => {
     setMounted(true)
@@ -91,6 +123,58 @@ export default function AiCoachCorner({ token, open, onOpenChange }: AiCoachCorn
               </div>
 
               <div className="space-y-3 p-4">
+                <div>
+                  <label htmlFor="ai-coach-about" className="block text-xs font-medium uppercase tracking-wider text-gray-300">
+                    Your project piece
+                  </label>
+                  <div className="mt-1.5 rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 focus-within:border-sage-500 focus-within:ring-1 focus-within:ring-sage-500">
+                    <p className="text-sm text-gray-100">
+                      Paste the piece from your project this question is about. The answer will be about this piece.
+                    </p>
+                    <textarea
+                      id="ai-coach-about"
+                      value={about}
+                      onChange={(e) => setAbout(e.target.value)}
+                      rows={4}
+                      className="mt-2 block w-full resize-y bg-transparent text-sm text-white focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="ai-coach-question" className="block text-xs font-medium uppercase tracking-wider text-gray-300">
+                    Ask
+                  </label>
+                  <div className="mt-1.5 rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 focus-within:border-sage-500 focus-within:ring-1 focus-within:ring-sage-500">
+                    <p className="text-sm text-gray-100">
+                      Ask your question about the piece in the box above.
+                    </p>
+                    <textarea
+                      id="ai-coach-question"
+                      value={question}
+                      onChange={(e) => setQuestion(e.target.value)}
+                      rows={3}
+                      className="mt-2 block w-full resize-y bg-transparent text-sm text-white focus:outline-none"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={ask}
+                    disabled={!question.trim() || asking}
+                    className="mt-2 inline-flex items-center rounded-lg bg-sage-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-sage-500 disabled:cursor-not-allowed disabled:opacity-50"
+                  >
+                    {asking ? 'Asking…' : 'Ask'}
+                  </button>
+                  {askError ? (
+                    <p className="mt-2 text-sm text-red-300">{askError}</p>
+                  ) : null}
+                  {answer ? (
+                    <p className="mt-2 whitespace-pre-line rounded-lg border border-gray-600 bg-gray-900 px-3 py-2 text-sm text-white">
+                      {answer}
+                    </p>
+                  ) : null}
+                </div>
+
                 <div>
                   <label className="block text-xs font-medium uppercase tracking-wider text-gray-300">
                     Platform

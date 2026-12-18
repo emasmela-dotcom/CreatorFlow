@@ -6,13 +6,13 @@ import { ArrowLeft, Mail, Lock, Eye, EyeOff, CreditCard } from 'lucide-react'
 import PlanSelection, { PlanType, plans } from '@/components/PlanSelection'
 import TrialTerms from '@/components/TrialTerms'
 
-const VALID_PLANS: PlanType[] = ['starter', 'pro', 'agency']
+const VALID_PLANS: PlanType[] = ['starter', 'growth', 'pro', 'business', 'agency']
 function normalizePlan(plan: string | null): PlanType | null {
   if (!plan) return null
   const p = plan.toLowerCase()
-  if (p === 'essential' || p === 'growth') return 'starter'
-  if (p === 'creator' || p === 'pro' || p === 'professional') return 'pro'
-  if (p === 'business' || p === 'agency') return 'agency'
+  if (p === 'essential') return 'growth'
+  if (p === 'creator') return 'pro'
+  if (p === 'professional') return 'business'
   return VALID_PLANS.includes(p as PlanType) ? (p as PlanType) : null
 }
 
@@ -169,7 +169,7 @@ function SignupPageContent() {
             <div className="text-center mb-8 sm:mb-12">
               <h2 className="text-2xl sm:text-4xl font-bold mb-4">Choose your plan</h2>
               <p className="text-base sm:text-xl text-gray-300">
-                Starter $9, Creator $49, Business $149. Free while we build. You will not be charged until paid plans go live.
+                Starter $9, Essential $19, Creator $49, Professional $79, Business $149. Free while we build. You will not be charged until paid plans go live.
               </p>
               <p className="text-sm text-green-400 mt-2">
                 No credit card required.
@@ -178,7 +178,7 @@ function SignupPageContent() {
                 Your work stays in your account.
               </p>
               <p className="mt-3 text-sm text-white max-w-xl mx-auto leading-relaxed">
-                People = how many humans can log into CreatorFlow. Pages = how many social pages you can hook up (Instagram, TikTok, and so on).
+                Starter and Essential are one person. Creator is 2 people on one payment. Professional is 5. Business is more than 5. Each person signs up and gets their own account. They do not share a password, and they do not pay separately.
               </p>
             </div>
 

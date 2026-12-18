@@ -131,6 +131,13 @@ export async function POST(request: NextRequest) {
             suggestions: ['Use headings for structure', 'Add internal links and CTA']
           }
           break
+        case 'twitch':
+          reformattedContent[platform] = {
+            title: originalContent.replace(/\s+/g, ' ').trim().substring(0, 140),
+            note: originalContent.substring(0, 300),
+            suggestions: ['Keep the stream title within 140 characters', 'Put the point in the first line']
+          }
+          break
         default:
           reformattedContent[platform] = {
             content: originalContent,

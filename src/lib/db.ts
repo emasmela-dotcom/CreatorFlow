@@ -897,6 +897,21 @@ export async function initDatabase() {
       sql: `CREATE INDEX IF NOT EXISTS idx_teams_owner_id ON teams(owner_id)`
     })
 
+    console.log('Creating plan_people table...')
+    await db.execute({
+      sql: `
+      CREATE TABLE IF NOT EXISTS plan_people (
+        owner_id VARCHAR(255) NOT NULL,
+        member_id VARCHAR(255) NOT NULL,
+        created_at TIMESTAMP NOT NULL DEFAULT NOW(),
+        PRIMARY KEY (owner_id, member_id)
+      )
+    `
+    })
+    await db.execute({
+      sql: `CREATE UNIQUE INDEX IF NOT EXISTS plan_people_member_id_key ON plan_people(member_id)`
+    })
+
     console.log('Creating team_members table...')
     await db.execute({
       sql: `

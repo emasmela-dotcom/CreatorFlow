@@ -223,7 +223,7 @@ export default function TrialTerms({ planName, planPrice }: TrialTermsProps) {
             Your work stays in your account while we build. You choose when (or if) to subscribe after paid plans launch.
           </p>
           <p className="text-xs text-yellow-300/80 leading-relaxed">
-            <strong>Important:</strong> Your selected social accounts (Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads, Pinterest, Snapchat, Reddit, Bluesky, Mastodon, Discord, Telegram, Tumblr, WordPress) will be locked in and cannot be changed each month. 
+            <strong>Important:</strong> Your selected social accounts (Instagram, X, LinkedIn, TikTok, YouTube, Facebook, Threads, Pinterest, Snapchat, Reddit, Bluesky, Mastodon, Discord, Telegram, Tumblr, WordPress, Twitch) will be locked in and cannot be changed each month. 
             All features including posts, analytics, support, and AI tools renew monthly for your selected social accounts.
           </p>
         </div>

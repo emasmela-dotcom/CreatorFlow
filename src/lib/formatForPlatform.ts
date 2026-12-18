@@ -112,6 +112,119 @@ export function formatForPlatform(
       }
       return out
     }
+    case 'snapchat': {
+      let out = content.replace(/\n{2,}/g, ' ')
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .join(' ')
+        out = `${out} ${tagLine}`
+      }
+      if (out.length > 250) {
+        out = out.slice(0, 247) + '…'
+      }
+      return out
+    }
+    case 'bluesky': {
+      let out = content.replace(/\n{2,}/g, '\n\n')
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .join(' ')
+        out = `${out}\n\n${tagLine}`
+      }
+      if (out.length > 300) {
+        out = out.slice(0, 297) + '…'
+      }
+      return out
+    }
+    case 'mastodon': {
+      let out = content.replace(/\n{2,}/g, '\n\n')
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .join(' ')
+        out = `${out}\n\n${tagLine}`
+      }
+      if (out.length > 500) {
+        out = out.slice(0, 497) + '…'
+      }
+      return out
+    }
+    case 'telegram': {
+      let out = content.replace(/\n{3,}/g, '\n\n')
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .join(' ')
+        out = `${out}\n\n${tagLine}`
+      }
+      if (out.length > 4096) {
+        out = out.slice(0, 4093) + '…'
+      }
+      return out
+    }
+    case 'discord': {
+      let out = content.replace(/\n{3,}/g, '\n\n')
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .join(' ')
+        out = `${out}\n\n${tagLine}`
+      }
+      if (out.length > 2000) {
+        out = out.slice(0, 1997) + '…'
+      }
+      return out
+    }
+    case 'reddit': {
+      const lines = content.split('\n').filter((l) => l.trim())
+      const title = (lines[0] || content).slice(0, 300)
+      const body = lines.slice(1).join('\n').trim() || content.trim()
+      return `TITLE:\n${title}\n\nPOST:\n${body}`
+    }
+    case 'tumblr': {
+      const lines = content.split('\n').filter((l) => l.trim())
+      const title = lines[0] || 'Post'
+      const body = lines.slice(1).join('\n').trim() || content.trim()
+      let out = `TITLE:\n${title}\n\nPOST:\n${body}`
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .join(' ')
+        out = `${out}\n\nTAGS:\n${tagLine}`
+      }
+      return out
+    }
+    case 'wordpress': {
+      const lines = content.split('\n').filter((l) => l.trim())
+      const title = lines[0] || 'Post'
+      const body = lines.slice(1).join('\n').trim() || content.trim()
+      return `TITLE:\n${title}\n\nPOST:\n${body}`
+    }
+    case 'twitch': {
+      const lines = content.split('\n').filter((l) => l.trim())
+      const title = (lines[0] || content).replace(/\s+/g, ' ').trim().slice(0, 140)
+      const note = (lines.slice(1).join(' ').trim() || '').slice(0, 300)
+      let out = `TITLE:\n${title}`
+      if (note) out += `\n\nNOTE:\n${note}`
+      if (hashtags) {
+        const tagLine = hashtags
+          .split(/[\s,]+/)
+          .map((t) => (t.startsWith('#') ? t : `#${t}`))
+          .filter(Boolean)
+          .slice(0, 10)
+          .join(' ')
+        if (tagLine) out += `\n\nTAGS:\n${tagLine}`
+      }
+      return out
+    }
     default:
       return content
   }

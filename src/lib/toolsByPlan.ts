@@ -2,26 +2,41 @@
  * Tools included in each plan (for public "Tools offered" link).
  * Starter = base; each tier adds more. Plan IDs match PlanSelection / pricing.
  */
-export type PlanId = 'starter' | 'pro' | 'agency'
+export type PlanId = 'starter' | 'growth' | 'pro' | 'business' | 'agency'
 
 export const TOOLS_BY_PLAN: Record<PlanId, string[]> = {
   starter: [
-    'Record, save, come back and change it',
-    '1 person can log in',
-    '3 social pages (Instagram, TikTok, and so on)',
-    '10 Claude writes per day for the whole plan',
+    'One person',
+    'Record/upload',
+    'Save',
+    'Come back and change the original',
+    'Change the format to any of the platforms CreatorFlow supports',
+  ],
+  growth: [
+    'Everything in Starter',
+    'Hashtags for each post',
+    'The best time to post each one',
+    'Each finished post stays saved, so you can open it later',
   ],
   pro: [
-    'Everything in Starter',
-    '3 people can log in',
-    '10 social pages (Instagram, TikTok, and so on)',
-    '10 Claude writes per day for the whole plan',
+    'Everything in Essential',
+    'A calendar, so each post can be placed on its best time',
+    'Copy, so the finished post can be taken to that platform',
+    'What to make next',
+    'One payment covers 2 creators',
+    'Each person has their own account on the plan’s list',
+    'A third person cannot be added',
+  ],
+  business: [
+    'Everything in Creator',
+    'One payment covers 5 creators',
+    'Each person has their own account on the plan’s list',
+    'A sixth person cannot be added',
   ],
   agency: [
-    'Everything in Creator',
-    'As many people as you want can log in',
-    'As many social pages as you want',
-    '10 Claude writes per day for the whole plan',
+    'Everything in Professional',
+    'One payment covers more than 5 creators',
+    'Each person has their own account on the plan’s list',
   ],
 }
 
