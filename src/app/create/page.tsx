@@ -8,6 +8,7 @@ import WriteThisForMe from '@/components/WriteThisForMe'
 import ClaudeWrite from '@/components/ClaudeWrite'
 import SchedulingAssistantBot from '@/components/bots/SchedulingAssistantBot'
 import { FREE_BUILD_PHASE, canUsePaidTools } from '@/lib/aiUsagePolicy'
+import { formatForPlatform } from '@/lib/formatForPlatform'
 
 function pickRecorderMime(): string {
   if (typeof MediaRecorder === 'undefined') return ''
@@ -253,105 +254,6 @@ function CreatePostInner() {
 
   const getPlatformName = (platformId: string) =>
     platforms.find((pl) => pl.id === platformId)?.name || platformId
-
-  const formatForPlatform = (platformId: string, baseContent: string, baseHashtags: string) => {
-    const normalizedHashtags = baseHashtags
-      .split(/\s+/)
-      .map((tag) => tag.trim())
-      .filter(Boolean)
-      .map((tag) => (tag.startsWith('#') ? tag : `#${tag}`))
-
-    switch (platformId) {
-      case 'twitter': {
-        const maxChars = 280
-        const hashtagBlock = normalizedHashtags.slice(0, 3).join(' ')
-        const suffix = hashtagBlock ? `\n\n${hashtagBlock}` : ''
-        const available = Math.max(0, maxChars - suffix.length)
-        const text = baseContent.length > available ? `${baseContent.slice(0, Math.max(0, available - 1))}...` : baseContent
-        return `${text}${suffix}`
-      }
-      case 'linkedin': {
-        const hashtagBlock = normalizedHashtags.slice(0, 5).join(' ')
-        return hashtagBlock ? `${baseContent}\n\n${hashtagBlock}` : baseContent
-      }
-      case 'instagram': {
-        const hashtagBlock = normalizedHashtags.slice(0, 30).join(' ')
-        return hashtagBlock ? `${baseContent}\n\n.\n.\n.\n${hashtagBlock}` : baseContent
-      }
-      case 'tiktok': {
-        const hashtagBlock = normalizedHashtags.slice(0, 8).join(' ')
-        return hashtagBlock ? `${baseContent}\n\n${hashtagBlock}` : baseContent
-      }
-      case 'youtube': {
-        const title = baseContent.split('\n')[0].slice(0, 100)
-        const descriptionBody = baseContent.slice(0, 5000)
-        const hashtagBlock = normalizedHashtags.slice(0, 15).join(' ')
-        return `Title: ${title}\n\nDescription:\n${descriptionBody}${hashtagBlock ? `\n\n${hashtagBlock}` : ''}`
-      }
-      case 'facebook': {
-        const hashtagBlock = normalizedHashtags.slice(0, 10).join(' ')
-        return hashtagBlock ? `${baseContent}\n\n${hashtagBlock}` : baseContent
-      }
-      case 'pinterest': {
-        const hashtagBlock = normalizedHashtags.slice(0, 8).join(' ')
-        const short = baseContent.slice(0, 500)
-        return `Pin title: ${short.slice(0, 100)}\n\nPin description:\n${short}${hashtagBlock ? `\n\n${hashtagBlock}` : ''}`
-      }
-      case 'threads': {
-        const hashtagBlock = normalizedHashtags.slice(0, 5).join(' ')
-        return hashtagBlock ? `${baseContent}\n\n${hashtagBlock}` : baseContent
-      }
-      case 'snapchat': {
-        const short = baseContent.slice(0, 250)
-        const hashtagBlock = normalizedHashtags.slice(0, 4).join(' ')
-        return hashtagBlock ? `${short}\n\n${hashtagBlock}` : short
-      }
-      case 'reddit': {
-        const title = baseContent.split('\n')[0].slice(0, 140)
-        const body = baseContent.slice(0, 40000)
-        return `Reddit title: ${title}\n\nPost body:\n${body}`
-      }
-      case 'bluesky': {
-        const maxChars = 300
-        const hashtagBlock = normalizedHashtags.slice(0, 3).join(' ')
-        const suffix = hashtagBlock ? `\n\n${hashtagBlock}` : ''
-        const available = Math.max(0, maxChars - suffix.length)
-        const text = baseContent.length > available ? `${baseContent.slice(0, Math.max(0, available - 1))}...` : baseContent
-        return `${text}${suffix}`
-      }
-      case 'mastodon': {
-        const hashtagBlock = normalizedHashtags.slice(0, 5).join(' ')
-        const short = baseContent.slice(0, 500)
-        return hashtagBlock ? `${short}\n\n${hashtagBlock}` : short
-      }
-      case 'discord': {
-        const hashtagBlock = normalizedHashtags.slice(0, 5).join(' ')
-        const short = baseContent.slice(0, 2000)
-        return hashtagBlock ? `${short}\n\n${hashtagBlock}` : short
-      }
-      case 'telegram': {
-        const hashtagBlock = normalizedHashtags.slice(0, 5).join(' ')
-        const short = baseContent.slice(0, 4096)
-        return hashtagBlock ? `${short}\n\n${hashtagBlock}` : short
-      }
-      case 'tumblr': {
-        const hashtagBlock = normalizedHashtags.slice(0, 10).join(' ')
-        return hashtagBlock ? `${baseContent}\n\n${hashtagBlock}` : baseContent
-      }
-      case 'wordpress': {
-        const title = baseContent.split('\n')[0].slice(0, 100)
-        const body = baseContent.slice(0, 50000)
-        return `Title: ${title}\n\nContent:\n${body}`
-      }
-      case 'twitch': {
-        const title = baseContent.split('\n')[0].replace(/\s+/g, ' ').trim().slice(0, 140)
-        const note = baseContent.split('\n').slice(1).join(' ').trim().slice(0, 300)
-        return note ? `Title: ${title}\n\nNote:\n${note}` : `Title: ${title}`
-      }
-      default:
-        return normalizedHashtags.length > 0 ? `${baseContent}\n\n${normalizedHashtags.join(' ')}` : baseContent
-    }
-  }
 
   const createPost = async (status: 'draft' | 'scheduled' | 'published') => {
     // FREE PLAN RESTRICTION (skipped while free-build)
