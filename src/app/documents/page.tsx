@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import {
   Save,
   Copy,
+  Send,
   Check,
   Search,
   Trash2,
@@ -115,6 +116,9 @@ function DocumentsPageInner() {
   const [activePlatform, setActivePlatform] = useState('instagram')
   const [hashtags, setHashtags] = useState('')
   const [copied, setCopied] = useState(false)
+  const [posting, setPosting] = useState(false)
+  const [postNote, setPostNote] = useState('')
+  const [postOk, setPostOk] = useState(false)
 
   const [listOpen, setListOpen] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
@@ -555,6 +559,51 @@ function DocumentsPageInner() {
       setTimeout(() => setCopied(false), 2000)
     } catch {
       setError('Clipboard access denied')
+    }
+  }
+
+  const handlePost = async () => {
+    if (!token || !formatted.trim() || posting) return
+    if (activePlatform === 'twitch') {
+      setPostOk(false)
+      setPostNote('Twitch cannot take a click. Use Copy.')
+      return
+    }
+    const needsFile = ['instagram', 'tiktok', 'pinterest', 'youtube', 'snapchat'].includes(activePlatform)
+    if (needsFile && !videoUrl) {
+      setPostOk(false)
+      setPostNote('Add a photo or video on this piece first. Or use Copy.')
+      return
+    }
+    setPosting(true)
+    setPostNote('')
+    try {
+      const res = await fetch('/api/posts', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          platform: activePlatform,
+          content: formatted,
+          media_urls: videoUrl ? [videoUrl] : [],
+          status: 'published',
+        }),
+      })
+      const data = await res.json().catch(() => null)
+      if (data?.success) {
+        setPostOk(true)
+        setPostNote('Posted.')
+      } else {
+        setPostOk(false)
+        setPostNote(data?.error || data?.message || 'Could not post. Use Copy.')
+      }
+    } catch {
+      setPostOk(false)
+      setPostNote('Could not post. Use Copy.')
+    } finally {
+      setPosting(false)
     }
   }
 
@@ -1089,7 +1138,16 @@ function DocumentsPageInner() {
               )}
 
               <div className="relative">
-                <div className="absolute right-2 top-2">
+                <div className="absolute right-2 top-2 flex gap-2">
+                  <button
+                    type="button"
+                    onClick={handlePost}
+                    disabled={posting || !formatted.trim()}
+                    className="inline-flex items-center gap-1.5 rounded-md bg-sage-700 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-sage-600 disabled:opacity-50 backdrop-blur transition-colors"
+                  >
+                    <Send className="h-3.5 w-3.5" />
+                    {posting ? 'Posting...' : 'Post'}
+                  </button>
                   <button
                     type="button"
                     onClick={handleCopy}
@@ -1115,8 +1173,11 @@ function DocumentsPageInner() {
                 </div>
               </div>
 
-              <p className="text-xs text-optimist-400">
-                Live preview only. Adjust your original on the left and pick a platform to see formatting.
+              {postNote && (
+                <p className={`text-sm ${postOk ? 'text-white' : 'text-red-300'}`}>{postNote}</p>
+              )}
+              <p className="text-xs text-optimist-300">
+                Post sends this adjusted piece. Copy is there if the platform cannot take a click.
               </p>
             </div>
           </div>

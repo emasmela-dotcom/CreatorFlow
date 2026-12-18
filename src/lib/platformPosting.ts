@@ -22,6 +22,13 @@ export interface PostResult {
   errorCode?: string
 }
 
+function sectionAfter(content: string, label: string): string | null {
+  const match = content.match(new RegExp(`^${label}:\\n([\\s\\S]*?)(?=\\n\\n[A-Z][A-Z ]+:|$)`, 'm'))
+  if (!match) return null
+  const value = match[1].trim()
+  return value || null
+}
+
 /**
  * Post to a platform (or schedule if scheduledAt is in future)
  */
@@ -801,11 +808,13 @@ async function postToYouTube(accessToken: string, postData: PostData): Promise<P
     const stream = Readable.from(buffer)
 
     const firstLine = postData.content.split('\n').find((line) => line.trim().length > 0) || 'CreatorFlow Upload'
-    const title = firstLine.replace(/^Title:\s*/i, '').slice(0, 100)
-    const description = postData.content
-      .replace(/^Title:.*\n?/i, '')
-      .replace(/^Description:\s*/i, '')
-      .slice(0, 5000)
+    const title = (sectionAfter(postData.content, 'TITLE') || firstLine.replace(/^Title:\s*/i, '')).slice(0, 100)
+    const described = sectionAfter(postData.content, 'DESCRIPTION')
+    const tags = sectionAfter(postData.content, 'HASHTAGS')
+    const description = (described
+      ? `${described}${tags ? `\n\n${tags}` : ''}`
+      : postData.content.replace(/^Title:.*\n?/i, '').replace(/^Description:\s*/i, '')
+    ).slice(0, 5000)
 
     const oauth2Client = new google.auth.OAuth2()
     oauth2Client.setCredentials({ access_token: accessToken })
@@ -1037,13 +1046,20 @@ async function postToReddit(accessToken: string, postData: PostData): Promise<Po
     const titleMatch = content.match(/Reddit title:\s*(.+)/i)
     const bodyMatch = content.match(/Post body:\s*([\s\S]*)/i)
 
-    if (titleMatch?.[1]) {
+    const adjustedTitle = sectionAfter(content, 'TITLE')
+    const adjustedPost = sectionAfter(content, 'POST')
+
+    if (adjustedTitle) {
+      title = adjustedTitle.slice(0, 300)
+    } else if (titleMatch?.[1]) {
       title = titleMatch[1].trim().slice(0, 300)
     } else {
       title = content.split('\n').find((line) => line.trim().length > 0)?.trim().slice(0, 300) || 'CreatorFlow Post'
     }
 
-    if (bodyMatch?.[1]) {
+    if (adjustedPost) {
+      text = adjustedPost.slice(0, 40000)
+    } else if (bodyMatch?.[1]) {
       text = bodyMatch[1].trim().slice(0, 40000)
     } else {
       text = content.slice(0, 40000)
@@ -1342,8 +1358,8 @@ async function postToWordPress(accessToken: string, wpSiteId: string | null, pos
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          title: postData.content.split('\n')[0].slice(0, 100) || 'CreatorFlow Post',
-          content: postData.content.slice(0, 50000),
+          title: (sectionAfter(postData.content, 'TITLE') || postData.content.split('\n')[0]).slice(0, 100) || 'CreatorFlow Post',
+          content: (sectionAfter(postData.content, 'POST') || postData.content).slice(0, 50000),
           status: 'publish'
         })
       })
@@ -1373,8 +1389,8 @@ async function postToWordPress(accessToken: string, wpSiteId: string | null, pos
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
-        title: postData.content.split('\n')[0].slice(0, 100) || 'CreatorFlow Post',
-        content: postData.content.slice(0, 50000),
+        title: (sectionAfter(postData.content, 'TITLE') || postData.content.split('\n')[0]).slice(0, 100) || 'CreatorFlow Post',
+        content: (sectionAfter(postData.content, 'POST') || postData.content).slice(0, 50000),
         status: 'publish'
       })
     })

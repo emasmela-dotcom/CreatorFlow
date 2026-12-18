@@ -383,7 +383,7 @@ function CreatePostInner() {
             },
             body: JSON.stringify({
               platform,
-              content: fullContent,
+              content: formatForPlatform(platform, content.trim(), hashtags.trim()),
               media_urls: [],
               scheduled_at,
               status
