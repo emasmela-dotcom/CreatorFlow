@@ -7,6 +7,7 @@ import HomeButton from '@/components/HomeButton'
 import SeoSiteFooter from '@/components/SeoSiteFooter'
 import FeedbackWrapper from '@/components/FeedbackWrapper'
 import { EarlyAccessBanner } from '@/components/EarlyAccessBanner'
+import ConnectionKeepAlive from '@/components/ConnectionKeepAlive'
 
 const SITE_URL =
   (typeof process.env.NEXT_PUBLIC_APP_URL === 'string' && process.env.NEXT_PUBLIC_APP_URL) ||
@@ -191,6 +192,7 @@ export default function RootLayout({
           }}
         />
         <EarlyAccessBanner />
+        <ConnectionKeepAlive />
         {children}
         <SeoSiteFooter />
         <div className="fixed bottom-0 inset-x-0 z-50 flex items-center justify-between gap-3 border-t border-optimist-800 bg-optimist-950 px-4 py-2">

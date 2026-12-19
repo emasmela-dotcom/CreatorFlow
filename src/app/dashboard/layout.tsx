@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import ConnectionKeepAlive from '@/components/ConnectionKeepAlive'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,10 +14,5 @@ export default function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <>
-      <ConnectionKeepAlive />
-      {children}
-    </>
-  )
+  return <>{children}</>
 }

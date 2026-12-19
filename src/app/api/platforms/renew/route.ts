@@ -20,11 +20,6 @@ export async function POST(request: NextRequest) {
           AND is_active = TRUE
           AND refresh_token IS NOT NULL
           AND refresh_token <> ''
-          AND (
-            token_expires_at IS NULL
-            OR token_expires_at < NOW() + INTERVAL '2 hours'
-            OR platform = 'bluesky'
-          )
       `,
       args: [user.userId]
     })
