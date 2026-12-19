@@ -1482,6 +1482,257 @@ async function postToWordPress(accessToken: string, wpSiteId: string | null, pos
   }
 }
 
+async function platformHeardBack(response: Response): Promise<boolean> {
+  return response.ok
+}
+
+/**
+ * Talk to one connected platform with the saved login.
+ * This asks the platform who the account is. It does not post.
+ */
+export async function talkToConnectedPlatform(userId: string, platform: string): Promise<boolean> {
+  try {
+    const connectionResult = await db.execute({
+      sql: `
+        SELECT access_token, refresh_token, platform_user_id, token_expires_at
+        FROM platform_connections
+        WHERE user_id = ? AND platform = ? AND is_active = TRUE
+      `,
+      args: [userId, platform]
+    })
+
+    if (connectionResult.rows.length === 0) {
+      return false
+    }
+
+    const connection = connectionResult.rows[0] as {
+      access_token?: string | null
+      refresh_token?: string | null
+      platform_user_id?: string | null
+      token_expires_at?: string | null
+    }
+
+    const expired = Boolean(connection.token_expires_at && new Date(connection.token_expires_at) < new Date())
+    if ((expired || !connection.access_token) && connection.refresh_token) {
+      await refreshPlatformToken(userId, platform)
+    } else if (connection.refresh_token) {
+      await refreshPlatformToken(userId, platform)
+    }
+
+    const freshResult = await db.execute({
+      sql: `
+        SELECT access_token, platform_user_id
+        FROM platform_connections
+        WHERE user_id = ? AND platform = ? AND is_active = TRUE
+      `,
+      args: [userId, platform]
+    })
+    if (freshResult.rows.length === 0) {
+      return false
+    }
+
+    const accessToken = String(freshResult.rows[0].access_token || '')
+    const accountId = freshResult.rows[0].platform_user_id
+      ? String(freshResult.rows[0].platform_user_id)
+      : ''
+    if (!accessToken) {
+      return false
+    }
+
+    let ok = false
+    switch (platform) {
+      case 'instagram': {
+        const path = accountId || 'me'
+        const response = await fetch(
+          `https://graph.facebook.com/v20.0/${path}?fields=id,username&access_token=${encodeURIComponent(accessToken)}`
+        )
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'facebook': {
+        const path = accountId || 'me'
+        const response = await fetch(
+          `https://graph.facebook.com/v20.0/${path}?fields=id,name&access_token=${encodeURIComponent(accessToken)}`
+        )
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'threads': {
+        const path = accountId || 'me'
+        const response = await fetch(
+          `https://graph.facebook.com/v20.0/${path}?fields=id,username&access_token=${encodeURIComponent(accessToken)}`
+        )
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'twitter': {
+        const response = await fetch('https://api.twitter.com/2/users/me', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'linkedin': {
+        const response = await fetch('https://api.linkedin.com/v2/userinfo', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'tiktok': {
+        const response = await fetch('https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'youtube': {
+        const response = await fetch('https://www.googleapis.com/youtube/v3/channels?part=id&mine=true', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'pinterest': {
+        const response = await fetch('https://api.pinterest.com/v5/user_account', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'snapchat': {
+        const response = await fetch('https://kit.snapchat.com/v1/me', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'reddit': {
+        const response = await fetch('https://oauth.reddit.com/api/v1/me', {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'User-Agent': 'creatorflow365/1.0'
+          }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'bluesky': {
+        const service = process.env.BLUESKY_SERVICE_URL || 'https://bsky.social'
+        const response = await fetch(`${service}/xrpc/com.atproto.server.getSession`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'mastodon': {
+        const instanceUrl = process.env.MASTODON_INSTANCE_URL
+        if (!instanceUrl) {
+          return false
+        }
+        const response = await fetch(`${instanceUrl.replace(/\/$/, '')}/api/v1/accounts/verify_credentials`, {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'discord': {
+        const response = await fetch('https://discord.com/api/v10/users/@me', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'telegram': {
+        const botToken = process.env.TELEGRAM_BOT_TOKEN || accessToken
+        const response = await fetch(`https://api.telegram.org/bot${botToken}/getMe`)
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'tumblr': {
+        const response = await fetch('https://api.tumblr.com/v2/user/info', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'wordpress': {
+        const response = await fetch('https://public-api.wordpress.com/rest/v1.1/me', {
+          headers: { Authorization: `Bearer ${accessToken}` }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      case 'twitch': {
+        const clientId = process.env.TWITCH_CLIENT_ID
+        if (!clientId) {
+          return false
+        }
+        const response = await fetch('https://api.twitch.tv/helix/users', {
+          headers: {
+            Authorization: `Bearer ${accessToken}`,
+            'Client-Id': clientId
+          }
+        })
+        ok = await platformHeardBack(response)
+        break
+      }
+      default:
+        return false
+    }
+
+    if (ok) {
+      await db.execute({
+        sql: `
+          UPDATE platform_connections
+          SET last_used_at = NOW(), updated_at = NOW()
+          WHERE user_id = ? AND platform = ?
+        `,
+        args: [userId, platform]
+      })
+    }
+
+    return ok
+  } catch (error) {
+    console.error(`Talk to ${platform} error:`, error)
+    return false
+  }
+}
+
+/**
+ * CreatorFlow bot: talk to every active connected platform.
+ * Pass a user id to talk only for that person. Leave it empty for every user.
+ */
+export async function keepConnectedPlatformsAlive(userId?: string): Promise<{ talked: number; failed: number }> {
+  const connections = userId
+    ? await db.execute({
+        sql: `
+          SELECT user_id, platform
+          FROM platform_connections
+          WHERE user_id = ? AND is_active = TRUE
+        `,
+        args: [userId]
+      })
+    : await db.execute({
+        sql: `
+          SELECT user_id, platform
+          FROM platform_connections
+          WHERE is_active = TRUE
+        `
+      })
+
+  let talked = 0
+  let failed = 0
+  for (const row of connections.rows as Array<{ user_id?: string; platform?: string }>) {
+    if (!row.user_id || !row.platform) continue
+    const ok = await talkToConnectedPlatform(String(row.user_id), row.platform)
+    if (ok) talked += 1
+    else failed += 1
+  }
+
+  return { talked, failed }
+}
+
 /**
  * Check if user has platform connected
  */

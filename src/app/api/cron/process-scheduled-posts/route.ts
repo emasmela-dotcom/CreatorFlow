@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { db } from '@/lib/db'
-import { postToPlatform, refreshPlatformToken } from '@/lib/platformPosting'
+import { postToPlatform, keepConnectedPlatformsAlive } from '@/lib/platformPosting'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,20 +21,7 @@ export async function GET(request: NextRequest) {
     const now = new Date()
     const oneMinuteAgo = new Date(now.getTime() - 60 * 1000)
 
-    const connections = await db.execute({
-      sql: `
-        SELECT user_id, platform
-        FROM platform_connections
-        WHERE is_active = TRUE
-          AND refresh_token IS NOT NULL
-          AND refresh_token <> ''
-      `
-    })
-    for (const row of connections.rows as Array<{ user_id?: string; platform?: string }>) {
-      if (row.user_id && row.platform) {
-        await refreshPlatformToken(String(row.user_id), row.platform)
-      }
-    }
+    await keepConnectedPlatformsAlive()
 
     // Get posts scheduled for now (within last minute)
     const scheduledPosts = await db.execute({

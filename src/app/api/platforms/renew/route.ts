@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAuth } from '@/lib/auth'
-import { db } from '@/lib/db'
-import { refreshPlatformToken } from '@/lib/platformPosting'
+import { keepConnectedPlatformsAlive } from '@/lib/platformPosting'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,28 +11,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
     }
 
-    const due = await db.execute({
-      sql: `
-        SELECT platform
-        FROM platform_connections
-        WHERE user_id = ?
-          AND is_active = TRUE
-          AND refresh_token IS NOT NULL
-          AND refresh_token <> ''
-      `,
-      args: [user.userId]
-    })
-
-    let renewed = 0
-    let failed = 0
-    for (const row of due.rows as Array<{ platform?: string }>) {
-      if (!row.platform) continue
-      const ok = await refreshPlatformToken(user.userId, row.platform)
-      if (ok) renewed += 1
-      else failed += 1
-    }
-
-    return NextResponse.json({ success: true, renewed, failed })
+    const result = await keepConnectedPlatformsAlive(user.userId)
+    return NextResponse.json({ success: true, renewed: result.talked, failed: result.failed })
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'Could not renew connections'
     return NextResponse.json({ error: message }, { status: 500 })
