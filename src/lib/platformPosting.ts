@@ -1601,7 +1601,7 @@ export async function talkToConnectedPlatform(userId: string, platform: string):
         break
       }
       case 'snapchat': {
-        const response = await fetch('https://kit.snapchat.com/v1/me', {
+        const response = await fetch('https://adsapi.snapchat.com/v1/me', {
           headers: { Authorization: `Bearer ${accessToken}` }
         })
         ok = await platformHeardBack(response)
@@ -1707,17 +1707,19 @@ export async function keepConnectedPlatformsAlive(userId?: string): Promise<{ ta
   const connections = userId
     ? await db.execute({
         sql: `
-          SELECT user_id, platform
-          FROM platform_connections
-          WHERE user_id = ? AND is_active = TRUE
+          SELECT pc.user_id, pc.platform
+          FROM platform_connections pc
+          INNER JOIN users u ON u.id::text = pc.user_id
+          WHERE pc.user_id = ? AND pc.is_active = TRUE
         `,
         args: [userId]
       })
     : await db.execute({
         sql: `
-          SELECT user_id, platform
-          FROM platform_connections
-          WHERE is_active = TRUE
+          SELECT pc.user_id, pc.platform
+          FROM platform_connections pc
+          INNER JOIN users u ON u.id::text = pc.user_id
+          WHERE pc.is_active = TRUE
         `
       })
 
