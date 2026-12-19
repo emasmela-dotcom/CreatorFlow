@@ -21,8 +21,10 @@ export async function GET(request: NextRequest) {
         FROM platform_connections
         WHERE user_id = ?
           AND is_active = TRUE
-          AND token_expires_at IS NOT NULL
-          AND token_expires_at < NOW()
+          AND (
+            (token_expires_at IS NOT NULL AND token_expires_at < NOW() + INTERVAL '1 day')
+            OR platform = 'bluesky'
+          )
       `,
       args: [user.userId]
     })
