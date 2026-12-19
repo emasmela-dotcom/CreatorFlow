@@ -11,6 +11,7 @@ interface PlatformConnection {
   is_active: boolean
   created_at: string
   last_used_at: string | null
+  token_expires_at?: string | null
 }
 
 interface PlatformConnectionsProps {
@@ -282,13 +283,16 @@ export default function PlatformConnections({ token }: PlatformConnectionsProps)
         {PLATFORMS.map((platform) => {
           const connected = isConnected(platform.id)
           const connection = getConnection(platform.id)
+          const expired = Boolean(
+            connection?.token_expires_at && new Date(connection.token_expires_at).getTime() < Date.now()
+          )
 
           return (
             <div
               key={platform.id}
               ref={platform.id === 'bluesky' ? blueskyCardRef : undefined}
               className={`bg-gray-800 border-2 rounded-lg p-6 ${
-                connected ? 'border-green-500' : 'border-gray-700'
+                connected && !expired ? 'border-green-500' : expired ? 'border-amber-500' : 'border-gray-700'
               }`}
             >
               <div className="flex items-center justify-between mb-4">
@@ -297,7 +301,7 @@ export default function PlatformConnections({ token }: PlatformConnectionsProps)
                     {platform.name.charAt(0)}
                   </span>
                 </div>
-                {connected ? (
+                {connected && !expired ? (
                   <CheckCircle2 className="w-6 h-6 text-green-400" />
                 ) : (
                   <XCircle className="w-6 h-6 text-gray-300" />
@@ -328,6 +332,11 @@ export default function PlatformConnections({ token }: PlatformConnectionsProps)
                       Last used: {new Date(connection.last_used_at).toLocaleDateString()}
                     </p>
                   )}
+                  {expired && (
+                    <p className="text-sm text-amber-300">
+                      Login expired. Connect again.
+                    </p>
+                  )}
                 </div>
               ) : (
                 <p className="text-sm text-gray-300 mb-4">
@@ -335,7 +344,7 @@ export default function PlatformConnections({ token }: PlatformConnectionsProps)
                 </p>
               )}
 
-              {connected ? (
+              {connected && !expired ? (
                 <button
                   type="button"
                   onClick={() => handleDisconnect(platform.id)}
@@ -445,6 +454,16 @@ export default function PlatformConnections({ token }: PlatformConnectionsProps)
                           Connect
                         </>
                       )}
+                    </button>
+                  )}
+                  {connected && expired && (
+                    <button
+                      type="button"
+                      onClick={() => handleDisconnect(platform.id)}
+                      className="mt-2 w-full px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors flex items-center justify-center gap-2"
+                    >
+                      <XCircle className="w-4 h-4" />
+                      Disconnect
                     </button>
                   )}
                 </>
