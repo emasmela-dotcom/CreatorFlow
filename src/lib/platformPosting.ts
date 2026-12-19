@@ -133,7 +133,7 @@ export async function postToPlatform(
 /**
  * Refresh platform access token
  */
-async function refreshPlatformToken(userId: string, platform: string): Promise<boolean> {
+export async function refreshPlatformToken(userId: string, platform: string): Promise<boolean> {
   try {
     const connectionResult = await db.execute({
       sql: 'SELECT refresh_token FROM platform_connections WHERE user_id = ? AND platform = ?',
@@ -338,6 +338,83 @@ async function refreshPlatformToken(userId: string, platform: string): Promise<b
             WHERE user_id = ? AND platform = ?
           `,
           args: [refreshedAccessToken, refreshedToken, userId, platform]
+        })
+        return true
+      }
+
+      case 'discord': {
+        const clientId = process.env.DISCORD_CLIENT_ID
+        const clientSecret = process.env.DISCORD_CLIENT_SECRET
+        if (!clientId || !clientSecret) {
+          return false
+        }
+        const response = await fetch('https://discord.com/api/oauth2/token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: clientId,
+            client_secret: clientSecret,
+            grant_type: 'refresh_token',
+            refresh_token: refreshToken
+          })
+        })
+        const data = await response.json().catch(() => null)
+        const refreshedAccessToken = data?.access_token
+        if (!response.ok || !refreshedAccessToken) {
+          return false
+        }
+        const refreshedToken = data?.refresh_token || refreshToken
+        const expiresIn = Number(data?.expires_in || 0)
+        const expiresAt = expiresIn > 0 ? new Date(Date.now() + expiresIn * 1000).toISOString() : null
+        await db.execute({
+          sql: `
+            UPDATE platform_connections
+            SET access_token = ?,
+                refresh_token = ?,
+                token_expires_at = ?,
+                updated_at = NOW()
+            WHERE user_id = ? AND platform = ?
+          `,
+          args: [refreshedAccessToken, refreshedToken, expiresAt, userId, platform]
+        })
+        return true
+      }
+
+      case 'pinterest': {
+        const clientId = process.env.PINTEREST_APP_ID
+        const clientSecret = process.env.PINTEREST_APP_SECRET
+        if (!clientId || !clientSecret) {
+          return false
+        }
+        const response = await fetch('https://api.pinterest.com/v5/oauth/token', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`
+          },
+          body: new URLSearchParams({
+            grant_type: 'refresh_token',
+            refresh_token: refreshToken
+          })
+        })
+        const data = await response.json().catch(() => null)
+        const refreshedAccessToken = data?.access_token
+        if (!response.ok || !refreshedAccessToken) {
+          return false
+        }
+        const refreshedToken = data?.refresh_token || refreshToken
+        const expiresIn = Number(data?.expires_in || 0)
+        const expiresAt = expiresIn > 0 ? new Date(Date.now() + expiresIn * 1000).toISOString() : null
+        await db.execute({
+          sql: `
+            UPDATE platform_connections
+            SET access_token = ?,
+                refresh_token = ?,
+                token_expires_at = ?,
+                updated_at = NOW()
+            WHERE user_id = ? AND platform = ?
+          `,
+          args: [refreshedAccessToken, refreshedToken, expiresAt, userId, platform]
         })
         return true
       }

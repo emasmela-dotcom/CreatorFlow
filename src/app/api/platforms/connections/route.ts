@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAuth } from '@/lib/auth'
 import { db } from '@/lib/db'
+import { refreshPlatformToken } from '@/lib/platformPosting'
 
 export const dynamic = 'force-dynamic'
 
@@ -12,6 +13,23 @@ export async function GET(request: NextRequest) {
     const user = await verifyAuth(request)
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
+    const expired = await db.execute({
+      sql: `
+        SELECT platform
+        FROM platform_connections
+        WHERE user_id = ?
+          AND is_active = TRUE
+          AND token_expires_at IS NOT NULL
+          AND token_expires_at < NOW()
+      `,
+      args: [user.userId]
+    })
+    for (const row of expired.rows as Array<{ platform?: string }>) {
+      if (row.platform) {
+        await refreshPlatformToken(user.userId, row.platform)
+      }
     }
 
     const connections = await db.execute({
