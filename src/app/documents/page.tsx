@@ -562,6 +562,8 @@ function DocumentsPageInner() {
     }
   }
 
+  const platformName = PLATFORMS.find((p) => p.id === activePlatform)?.label || 'this platform'
+
   const handlePost = async () => {
     if (!token || !formatted.trim() || posting) return
     if (activePlatform === 'twitch') {
@@ -596,8 +598,18 @@ function DocumentsPageInner() {
         setPostOk(true)
         setPostNote('Posted.')
       } else {
+        const raw = String(data?.error || data?.message || '')
+        const lower = raw.toLowerCase()
         setPostOk(false)
-        setPostNote(data?.error || data?.message || 'Could not post. Use Copy.')
+        if (lower.includes('not connected') || lower.includes('connect your')) {
+          setPostNote(`Connect ${platformName} first. Or use Copy.`)
+        } else if (lower.includes('expired') || lower.includes('reconnect')) {
+          setPostNote(`Connect ${platformName} again. Or use Copy.`)
+        } else if (lower.includes('media') || lower.includes('video') || lower.includes('image')) {
+          setPostNote('Add a photo or video on this piece first. Or use Copy.')
+        } else {
+          setPostNote('Could not post. Use Copy.')
+        }
       }
     } catch {
       setPostOk(false)
