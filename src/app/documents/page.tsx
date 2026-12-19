@@ -119,6 +119,7 @@ function DocumentsPageInner() {
   const [posting, setPosting] = useState(false)
   const [postNote, setPostNote] = useState('')
   const [postOk, setPostOk] = useState(false)
+  const [connected, setConnected] = useState<string[]>([])
 
   const [listOpen, setListOpen] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
@@ -171,6 +172,27 @@ function DocumentsPageInner() {
   useEffect(() => {
     if (token) fetchDocs()
   }, [token, fetchDocs])
+
+  const fetchConnections = useCallback(async () => {
+    if (!token) return
+    try {
+      const res = await fetch('/api/platforms/connections', {
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const data = await res.json().catch(() => null)
+      if (!res.ok || !data?.success) return
+      const ids = (data.connections || []).map((row: { platform?: string }) => row.platform).filter(Boolean)
+      setConnected(ids)
+    } catch {
+      setConnected([])
+    }
+  }, [token])
+
+  useEffect(() => {
+    if (token) fetchConnections()
+  }, [token, fetchConnections])
+
+  const canPost = connected.includes(activePlatform)
 
   const filteredDocs = useMemo(() => {
     let list = [...docs].sort((a, b) => {
@@ -1151,15 +1173,17 @@ function DocumentsPageInner() {
 
               <div className="relative">
                 <div className="absolute right-2 top-2 flex gap-2">
-                  <button
-                    type="button"
-                    onClick={handlePost}
-                    disabled={posting || !formatted.trim()}
-                    className="inline-flex items-center gap-1.5 rounded-md bg-sage-700 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-sage-600 disabled:opacity-50 backdrop-blur transition-colors"
-                  >
-                    <Send className="h-3.5 w-3.5" />
-                    {posting ? 'Posting...' : 'Post'}
-                  </button>
+                  {canPost && (
+                    <button
+                      type="button"
+                      onClick={handlePost}
+                      disabled={posting || !formatted.trim()}
+                      className="inline-flex items-center gap-1.5 rounded-md bg-sage-700 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-sage-600 disabled:opacity-50 backdrop-blur transition-colors"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                      {posting ? 'Posting...' : 'Post'}
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={handleCopy}
@@ -1189,7 +1213,9 @@ function DocumentsPageInner() {
                 <p className={`text-sm ${postOk ? 'text-white' : 'text-red-300'}`}>{postNote}</p>
               )}
               <p className="text-xs text-optimist-300">
-                Post sends this adjusted piece. Copy is there if the platform cannot take a click.
+                {canPost
+                  ? 'Post sends this adjusted piece.'
+                  : 'This platform is not connected. Use Copy.'}
               </p>
             </div>
           </div>
