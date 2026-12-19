@@ -21,6 +21,7 @@ export async function GET(request: NextRequest) {
           platform_username,
           platform_account_name,
           is_active,
+          token_expires_at,
           created_at,
           last_used_at
         FROM platform_connections

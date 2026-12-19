@@ -119,7 +119,7 @@ function DocumentsPageInner() {
   const [posting, setPosting] = useState(false)
   const [postNote, setPostNote] = useState('')
   const [postOk, setPostOk] = useState(false)
-  const [connected, setConnected] = useState<string[]>([])
+  const [connected, setConnected] = useState<{ platform: string; expired: boolean }[]>([])
 
   const [listOpen, setListOpen] = useState(true)
   const [searchQuery, setSearchQuery] = useState('')
@@ -181,7 +181,12 @@ function DocumentsPageInner() {
       })
       const data = await res.json().catch(() => null)
       if (!res.ok || !data?.success) return
-      const ids = (data.connections || []).map((row: { platform?: string }) => row.platform).filter(Boolean)
+      const ids = (data.connections || [])
+        .map((row: { platform?: string; token_expires_at?: string | null }) => {
+          const expired = Boolean(row.token_expires_at && new Date(row.token_expires_at).getTime() < Date.now())
+          return row.platform ? { platform: row.platform, expired } : null
+        })
+        .filter(Boolean) as { platform: string; expired: boolean }[]
       setConnected(ids)
     } catch {
       setConnected([])
@@ -192,7 +197,9 @@ function DocumentsPageInner() {
     if (token) fetchConnections()
   }, [token, fetchConnections])
 
-  const canPost = connected.includes(activePlatform)
+  const connection = connected.find((row) => row.platform === activePlatform)
+  const canPost = Boolean(connection && !connection.expired)
+  const needsReconnect = Boolean(connection && connection.expired)
 
   const filteredDocs = useMemo(() => {
     let list = [...docs].sort((a, b) => {
@@ -623,7 +630,9 @@ function DocumentsPageInner() {
         const raw = String(data?.error || data?.message || '')
         const lower = raw.toLowerCase()
         setPostOk(false)
-        if (lower.includes('not connected') || lower.includes('connect your')) {
+        if (lower.includes('mastodon_instance') || lower.includes('instance url')) {
+          setPostNote('Mastodon is connected, but its server is not set. Use Copy.')
+        } else if (lower.includes('not connected') || lower.includes('connect your')) {
           setPostNote(`Connect ${platformName} first. Or use Copy.`)
         } else if (lower.includes('expired') || lower.includes('reconnect')) {
           setPostNote(`Connect ${platformName} again. Or use Copy.`)
@@ -1215,7 +1224,9 @@ function DocumentsPageInner() {
               <p className="text-xs text-optimist-300">
                 {canPost
                   ? 'Post sends this adjusted piece.'
-                  : 'This platform is not connected. Use Copy.'}
+                  : needsReconnect
+                    ? `Connect ${platformName} again. Or use Copy.`
+                    : 'This platform is not connected. Use Copy.'}
               </p>
             </div>
           </div>
