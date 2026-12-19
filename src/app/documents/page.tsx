@@ -26,6 +26,7 @@ import {
   Trash,
 } from 'lucide-react'
 import { formatForPlatform } from '@/lib/formatForPlatform'
+import ConnectionKeepAlive from '@/components/ConnectionKeepAlive'
 
 interface Document {
   id: number
@@ -1239,6 +1240,7 @@ function DocumentsPageInner() {
 export default function DocumentsPage() {
   return (
     <Suspense fallback={null}>
+      <ConnectionKeepAlive />
       <DocumentsPageInner />
     </Suspense>
   )
