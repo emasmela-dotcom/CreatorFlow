@@ -8,6 +8,7 @@ import { HOMEPAGE_FAQ_PAIRS } from '@/lib/seo/homepageFaq'
 import { FEATURED_PAID_TOOLS } from '@/lib/toolsByPlan'
 import { faqPageJsonLd } from '@/lib/seo/faqJsonLd'
 import { DRAFT_FORMATS, sampleHref } from '@/lib/homepageSample'
+import UtilityTools from '@/components/UtilityTools'
 
 export default function HomePage() {
   useAnalytics()
@@ -33,6 +34,7 @@ export default function HomePage() {
             </a>
             <nav className="flex flex-wrap items-center gap-4" aria-label="Main">
               <a href="#tools" className="px-4 py-2 text-[#3f3f50] hover:text-[#312e81] transition-colors">Tools</a>
+              <a href="#utility-tools" className="px-4 py-2 text-[#3f3f50] hover:text-[#312e81] transition-colors">Utility tools</a>
               <a href="/ai" className="px-4 py-2 text-[#3f3f50] hover:text-[#312e81] transition-colors">AI</a>
               <a href="/creator-tools" className="px-4 py-2 text-[#3f3f50] hover:text-[#312e81] transition-colors">Creator tools</a>
               <a href="/documents" className="px-4 py-2 text-[#3f3f50] hover:text-[#312e81] transition-colors">Documents</a>
@@ -149,6 +151,10 @@ export default function HomePage() {
               </div>
             </div>
           </section>
+
+          <div className="max-w-7xl mx-auto px-6 pt-16">
+            <UtilityTools theme="light" />
+          </div>
 
           {/* Platforms / What you get */}
           <section id="tools" className="py-20 px-6 scroll-mt-24">
