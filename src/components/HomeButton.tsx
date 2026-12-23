@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 /**
  * Global "Home" button. Visible only while signed in.
- * Always goes to the original homepage.
+ * Goes to the Dashboard, the page shown after sign-in.
  */
 export default function HomeButton() {
   const router = useRouter()
@@ -25,7 +25,7 @@ export default function HomeButton() {
   }, [pathname])
 
   const handleHome = useCallback(() => {
-    router.push('/')
+    router.push('/dashboard')
   }, [router])
 
   if (!signedIn) return null
