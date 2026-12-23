@@ -1699,7 +1699,7 @@ export default function Dashboard() {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               {token ? <PlanPeople token={token} /> : null}
-              <UtilityTools theme="dark" />
+              {token ? <UtilityTools theme="dark" /> : null}
               <div className="mb-6 hidden lg:block rounded-2xl bg-gray-800/60 ring-1 ring-optimist-800/50 p-5 border border-gray-700">
                 <h3 className="text-lg font-semibold text-white">Documents workspace</h3>
                 <p className="mt-1 text-sm text-gray-300">
