@@ -56,6 +56,15 @@ export default function HomePage() {
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
                 CreatorFlow365 is a repurposing tool. One piece of content gets a new shape so each platform can accept it.
               </p>
+              <div className="mb-6 max-w-2xl mx-auto rounded-2xl border border-[#e4e4ef] bg-white px-6 py-5 shadow-sm text-left">
+                <p className="text-lg font-semibold text-[#312e81]">Your content. Your way.</p>
+                <p className="mt-2 text-base text-[#1c1b2e] leading-relaxed">
+                  You do not have to make the content in CreatorFlow. Upload a photo, video, or words you already have. CreatorFlow can also create the content with you, if you want that help.
+                </p>
+                <p className="mt-2 text-base text-[#1c1b2e] leading-relaxed">
+                  Save it once. Shape it for each platform. Edit it before it goes out.
+                </p>
+              </div>
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
                 Open CreatorFlow on your phone. Make your video and other content here. Come back anytime and change what you saved.
               </p>
