@@ -6,15 +6,13 @@
 
  /**
   * Global "Home" button visible on every page.
-  * - If signed in (token exists), go to /dashboard
-  * - Otherwise, go to /
+  * Always goes to the original homepage.
   */
  export default function HomeButton() {
    const router = useRouter()
 
    const handleHome = useCallback(() => {
-     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null
-     router.push(token ? '/dashboard' : '/')
+     router.push('/')
    }, [router])
 
    return (
