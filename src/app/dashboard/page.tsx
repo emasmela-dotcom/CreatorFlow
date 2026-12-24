@@ -1397,7 +1397,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between gap-2">
             <div className="flex flex-col gap-0.5 shrink-0">
               <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-optimist-400 to-optimist-400 bg-clip-text text-transparent whitespace-nowrap leading-tight">CreatorFlow365</h1>
-              <form className="relative flex items-center w-40 sm:w-56 min-h-[1.75rem] flex-shrink-0" onSubmit={(e) => { e.preventDefault(); const q = headerSearch.trim(); if (q) router.push(`/documents?search=${encodeURIComponent(q)}`); else router.push('/documents'); }}>
+              <form className="relative flex items-center w-40 sm:w-56 min-h-[1.75rem] flex-shrink-0 hide-on-phone-upright" onSubmit={(e) => { e.preventDefault(); const q = headerSearch.trim(); if (q) router.push(`/documents?search=${encodeURIComponent(q)}`); else router.push('/documents'); }}>
                 <Search className="absolute left-3 w-4 h-4 text-gray-300 pointer-events-none shrink-0" aria-hidden />
                 <input type="search" placeholder="Search content..." value={headerSearch} onChange={(e) => setHeaderSearch(e.target.value)} className="w-full min-h-[1.75rem] pl-9 pr-2.5 py-0.5 text-sm bg-white border-2 border-gray-700 rounded-full text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-optimist-500 focus:border-optimist-500" aria-label="Search content" />
               </form>
@@ -1413,9 +1413,9 @@ export default function Dashboard() {
               >
                 {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
-              <button type="button" onClick={() => setHelpCenterOpen(true)} className="p-2 text-gray-300 hover:text-optimist-400 hover:bg-gray-700 rounded-lg transition-colors" title="Help Center" aria-label="Help center"><HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" /></button>
-              <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
-              <Settings className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
+              <button type="button" onClick={() => setHelpCenterOpen(true)} className="hide-on-phone-upright p-2 text-gray-300 hover:text-optimist-400 hover:bg-gray-700 rounded-lg transition-colors" title="Help Center" aria-label="Help center"><HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" /></button>
+              <Bell className="hide-on-phone-upright w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
+              <Settings className="hide-on-phone-upright w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
               {token ? (
                 <button type="button" onClick={() => { localStorage.removeItem('token'); localStorage.removeItem('user'); router.push('/signin?signed_out=1') }} className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors whitespace-nowrap" title="Sign out" aria-label="Sign out"><LogOut className="w-4 h-4 shrink-0" /><span className="hidden sm:inline">Sign Out</span></button>
               ) : (
@@ -1429,7 +1429,7 @@ export default function Dashboard() {
             <div className="flex items-center justify-between gap-4 mb-0.5">
               <div className="flex flex-col gap-0.5 shrink-0">
                 <h1 className="text-2xl sm:text-3xl font-bold bg-gradient-to-r from-optimist-400 to-optimist-400 bg-clip-text text-transparent whitespace-nowrap leading-tight">CreatorFlow365</h1>
-                <form className="relative flex items-center w-40 sm:w-56 min-h-[1.75rem] flex-shrink-0" onSubmit={(e) => { e.preventDefault(); const q = headerSearch.trim(); if (q) router.push(`/documents?search=${encodeURIComponent(q)}`); else router.push('/documents'); }}>
+                <form className="relative flex items-center w-40 sm:w-56 min-h-[1.75rem] flex-shrink-0 hide-on-phone-upright" onSubmit={(e) => { e.preventDefault(); const q = headerSearch.trim(); if (q) router.push(`/documents?search=${encodeURIComponent(q)}`); else router.push('/documents'); }}>
                   <Search className="absolute left-3 w-4 h-4 text-gray-300 pointer-events-none shrink-0" aria-hidden />
                   <input ref={headerSearchInputRef} type="search" placeholder="Search within the app..." value={headerSearch} onChange={(e) => setHeaderSearch(e.target.value)} className="w-full min-h-[1.75rem] pl-9 pr-2.5 py-0.5 text-sm bg-white border-2 border-gray-700 rounded-full text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-optimist-500 focus:border-optimist-500" aria-label="Search within the app" />
                 </form>
@@ -1444,10 +1444,10 @@ export default function Dashboard() {
                 >
                   {mobileNavOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
-                <button type="button" onClick={() => headerSearchInputRef.current?.focus()} className="p-2 text-gray-300 hover:text-optimist-400 hover:bg-gray-700 rounded-lg transition-colors" title="Assistant – search within the app" aria-label="Focus search"><Sparkles className="w-5 h-5 sm:w-6 sm:h-6" /></button>
-                <button type="button" onClick={() => setHelpCenterOpen(true)} className="p-2 text-gray-300 hover:text-optimist-400 hover:bg-gray-700 rounded-lg transition-colors" title="Help Center" aria-label="Help center"><HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" /></button>
-                <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
-                <Settings className="w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
+                <button type="button" onClick={() => headerSearchInputRef.current?.focus()} className="hide-on-phone-upright p-2 text-gray-300 hover:text-optimist-400 hover:bg-gray-700 rounded-lg transition-colors" title="Assistant – search within the app" aria-label="Focus search"><Sparkles className="w-5 h-5 sm:w-6 sm:h-6" /></button>
+                <button type="button" onClick={() => setHelpCenterOpen(true)} className="hide-on-phone-upright p-2 text-gray-300 hover:text-optimist-400 hover:bg-gray-700 rounded-lg transition-colors" title="Help Center" aria-label="Help center"><HelpCircle className="w-5 h-5 sm:w-6 sm:h-6" /></button>
+                <Bell className="hide-on-phone-upright w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
+                <Settings className="hide-on-phone-upright w-5 h-5 sm:w-6 sm:h-6 text-gray-300 hover:text-white cursor-pointer" aria-hidden />
                 {token ? (
                   <button type="button" onClick={() => { localStorage.removeItem('token'); localStorage.removeItem('user'); router.push('/signin?signed_out=1') }} className="flex items-center gap-2 px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium bg-gray-700 hover:bg-gray-600 text-white rounded-lg transition-colors whitespace-nowrap" title="Sign out" aria-label="Sign out"><LogOut className="w-4 h-4 shrink-0" /><span className="hidden sm:inline">Sign Out</span></button>
                 ) : (
@@ -1517,6 +1517,28 @@ export default function Dashboard() {
                   Claude{!canUsePaid ? ' · Paid' : ''}
                 </button>
               </div>
+            </div>
+            <div className="show-on-phone-upright mb-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false)
+                  router.push('/documents')
+                }}
+                className="px-3 py-2 rounded-lg text-sm font-medium bg-gray-700 text-gray-200 hover:bg-gray-600"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileNavOpen(false)
+                  setHelpCenterOpen(true)
+                }}
+                className="px-3 py-2 rounded-lg text-sm font-medium bg-gray-700 text-gray-200 hover:bg-gray-600"
+              >
+                Help
+              </button>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {mobileNavLinks.map((item) => {
@@ -1722,7 +1744,7 @@ export default function Dashboard() {
                   Open Documents
                 </button>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+              <div className="hide-on-phone-upright grid grid-cols-1 md:grid-cols-4 gap-6">
                 <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
                   <div className="flex items-center justify-between">
                     <div>
@@ -1784,7 +1806,7 @@ export default function Dashboard() {
                 <MoreAiToolsRow token={token} locked={!canUsePaid} />
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="hide-on-phone-upright grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
                   <h3 className="text-lg font-semibold mb-4">Recent Posts</h3>
                   <div className="space-y-4">

@@ -49,3 +49,18 @@ body {
   font-family: Arial, Helvetica, sans-serif;
   overflow-x: hidden;
 }
+
+/* Phone held upright only. Computer, tablet, and sideways phone stay unchanged. */
+.show-on-phone-upright {
+  display: none;
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .hide-on-phone-upright {
+    display: none !important;
+  }
+
+  .show-on-phone-upright {
+    display: block;
+  }
+}
