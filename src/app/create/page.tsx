@@ -560,6 +560,11 @@ function CreatePostInner() {
     }
   }, [router])
 
+  useEffect(() => {
+    if (searchParams.get('record') !== '1') return
+    startCamera()
+  }, [searchParams])
+
   // Prefill from repurpose tool (Create post / Schedule CTAs)
   useEffect(() => {
     if (typeof window === 'undefined') return

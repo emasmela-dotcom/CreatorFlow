@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { BarChart3, Calendar, Users, TrendingUp, Plus, Settings, Bell, Search, FileText, FileSearch, Activity, Radio, Tag, Layers, Handshake, LogOut, Clock, TrendingDown, Eye, Heart, MessageCircle, Share2, HelpCircle, Link2, Sparkles, Wrench, DollarSign, Menu, X } from 'lucide-react'
+import { BarChart3, Calendar, Users, TrendingUp, Plus, Settings, Bell, Search, FileText, FileSearch, Activity, Radio, Tag, Layers, Handshake, LogOut, Clock, TrendingDown, Eye, Heart, MessageCircle, Share2, HelpCircle, Link2, Sparkles, Wrench, DollarSign, Menu, X, Camera } from 'lucide-react'
 import TrialStatusBanner from './components/TrialStatusBanner'
 import HelpCenter from '@/components/HelpCenter'
 import HelpIcon from '@/components/HelpIcon'
@@ -1715,6 +1715,16 @@ export default function Dashboard() {
             >
               Open Documents
             </button>
+            <div className="show-on-phone-upright">
+              <button
+                type="button"
+                onClick={() => router.push('/create?record=1')}
+                className="mt-3 inline-flex items-center justify-center gap-2 rounded-lg bg-gray-700 px-4 py-3 text-base font-semibold text-white hover:bg-gray-600 transition-colors w-full min-h-[44px]"
+              >
+                <Camera className="w-5 h-5" aria-hidden />
+                Open camera
+              </button>
+            </div>
           </div>
           
           {activeTab === 'overview' && (
