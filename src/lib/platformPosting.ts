@@ -170,14 +170,15 @@ export async function refreshPlatformToken(userId: string, platform: string): Pr
         })
 
         const data = await response.json().catch(() => null)
-        const refreshedAccessToken = data?.data?.access_token
+        const tokenData = data?.access_token ? data : data?.data
+        const refreshedAccessToken = tokenData?.access_token
 
         if (!response.ok || !refreshedAccessToken) {
           return false
         }
 
-        const refreshedToken = data?.data?.refresh_token || refreshToken
-        const expiresIn = Number(data?.data?.expires_in || 0)
+        const refreshedToken = tokenData?.refresh_token || refreshToken
+        const expiresIn = Number(tokenData?.expires_in || 0)
         const expiresAt = expiresIn > 0
           ? new Date(Date.now() + expiresIn * 1000).toISOString()
           : null
@@ -440,6 +441,89 @@ export async function refreshPlatformToken(userId: string, platform: string): Pr
         if (!response.ok || !refreshedAccessToken) {
           return false
         }
+        const refreshedToken = data?.refresh_token || refreshToken
+        const expiresIn = Number(data?.expires_in || 0)
+        const expiresAt = expiresIn > 0 ? new Date(Date.now() + expiresIn * 1000).toISOString() : null
+        await db.execute({
+          sql: `
+            UPDATE platform_connections
+            SET access_token = ?,
+                refresh_token = ?,
+                token_expires_at = ?,
+                updated_at = NOW()
+            WHERE user_id = ? AND platform = ?
+          `,
+          args: [refreshedAccessToken, refreshedToken, expiresAt, userId, platform]
+        })
+        return true
+      }
+
+      case 'twitter': {
+        const clientId = process.env.TWITTER_CLIENT_ID
+        const clientSecret = process.env.TWITTER_CLIENT_SECRET
+        if (!clientId || !clientSecret) {
+          return false
+        }
+
+        const response = await fetch('https://api.twitter.com/2/oauth2/token', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            Authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`
+          },
+          body: new URLSearchParams({
+            grant_type: 'refresh_token',
+            refresh_token: refreshToken
+          })
+        })
+
+        const data = await response.json().catch(() => null)
+        const refreshedAccessToken = data?.access_token
+        if (!response.ok || !refreshedAccessToken) {
+          return false
+        }
+
+        const refreshedToken = data?.refresh_token || refreshToken
+        const expiresIn = Number(data?.expires_in || 0)
+        const expiresAt = expiresIn > 0 ? new Date(Date.now() + expiresIn * 1000).toISOString() : null
+        await db.execute({
+          sql: `
+            UPDATE platform_connections
+            SET access_token = ?,
+                refresh_token = ?,
+                token_expires_at = ?,
+                updated_at = NOW()
+            WHERE user_id = ? AND platform = ?
+          `,
+          args: [refreshedAccessToken, refreshedToken, expiresAt, userId, platform]
+        })
+        return true
+      }
+
+      case 'twitch': {
+        const clientId = process.env.TWITCH_CLIENT_ID
+        const clientSecret = process.env.TWITCH_CLIENT_SECRET
+        if (!clientId || !clientSecret) {
+          return false
+        }
+
+        const response = await fetch('https://id.twitch.tv/oauth2/token', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({
+            client_id: clientId,
+            client_secret: clientSecret,
+            grant_type: 'refresh_token',
+            refresh_token: refreshToken
+          })
+        })
+
+        const data = await response.json().catch(() => null)
+        const refreshedAccessToken = data?.access_token
+        if (!response.ok || !refreshedAccessToken) {
+          return false
+        }
+
         const refreshedToken = data?.refresh_token || refreshToken
         const expiresIn = Number(data?.expires_in || 0)
         const expiresAt = expiresIn > 0 ? new Date(Date.now() + expiresIn * 1000).toISOString() : null

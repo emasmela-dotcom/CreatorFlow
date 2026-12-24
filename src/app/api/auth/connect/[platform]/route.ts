@@ -52,7 +52,7 @@ const PLATFORM_OAUTH_URLS: Record<string, (redirectUri: string, state: string) =
   twitter: (redirectUri, state) => {
     const clientId = process.env.TWITTER_CLIENT_ID
     if (!clientId) throw new Error('TWITTER_CLIENT_ID not configured')
-    return `https://twitter.com/i/oauth2/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=tweet.read%20tweet.write%20users.read&response_type=code&state=${state}`
+    return `https://twitter.com/i/oauth2/authorize?client_id=${clientId}&redirect_uri=${encodeURIComponent(redirectUri)}&scope=tweet.read%20tweet.write%20users.read%20offline.access&response_type=code&state=${state}`
   },
   linkedin: (redirectUri, state) => {
     const clientId = process.env.LINKEDIN_CLIENT_ID
