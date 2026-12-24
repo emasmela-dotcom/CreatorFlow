@@ -22,7 +22,6 @@ import ClaudeCorner from '@/components/ClaudeCorner'
 import { canUsePaidTools } from '@/lib/aiUsagePolicy'
 import { DRAFT_FORMATS, SAVED_VIDEO, isSampleId, type SampleId } from '@/lib/homepageSample'
 import LockedContentBadge, { LockedContentIcon } from '@/components/LockedContentBadge'
-import UtilityTools from '@/components/UtilityTools'
 
 function HashtagResearchUI({ token, onClose }: { token: string, onClose: () => void }) {
   const [niche, setNiche] = useState('')
@@ -1699,7 +1698,14 @@ export default function Dashboard() {
           {activeTab === 'overview' && (
             <div className="space-y-6">
               {token ? <PlanPeople token={token} /> : null}
-              {token ? <UtilityTools theme="dark" /> : null}
+              {token ? (
+                <a
+                  href="/utility-tools"
+                  className="inline-flex items-center justify-center rounded-lg bg-optimist-600 px-4 py-3 text-base font-semibold text-white hover:bg-optimist-500 transition-colors w-full min-h-[44px]"
+                >
+                  Interactive utility tools
+                </a>
+              ) : null}
               <div className="mb-6 hidden lg:block rounded-2xl bg-gray-800/60 ring-1 ring-optimist-800/50 p-5 border border-gray-700">
                 <h3 className="text-lg font-semibold text-white">Documents workspace</h3>
                 <p className="mt-1 text-sm text-gray-300">
