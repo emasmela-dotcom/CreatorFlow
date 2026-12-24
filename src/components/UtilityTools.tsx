@@ -107,21 +107,26 @@ function CropTool({ t }: { t: Theme }) {
   const onFile = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
     if (!file) return
-    const url = URL.createObjectURL(file)
-    const img = new Image()
-    img.onload = () => {
-      URL.revokeObjectURL(url)
-      setError('')
-      setX(50)
-      setY(50)
-      setImage(img)
+    const reader = new FileReader()
+    reader.onload = () => {
+      const img = new Image()
+      img.onload = () => {
+        setError('')
+        setX(50)
+        setY(50)
+        setImage(img)
+      }
+      img.onerror = () => {
+        setImage(null)
+        setError('This file could not be opened as a photo.')
+      }
+      img.src = String(reader.result || '')
     }
-    img.onerror = () => {
-      URL.revokeObjectURL(url)
+    reader.onerror = () => {
       setImage(null)
-      setError('This file could not be opened as a photo. Try a JPG or PNG.')
+      setError('This file could not be opened as a photo.')
     }
-    img.src = url
+    reader.readAsDataURL(file)
   }
 
   const download = () => {
