@@ -560,10 +560,17 @@ function CreatePostInner() {
     }
   }, [router])
 
+  const recordMode = searchParams.get('record') === '1'
+
   useEffect(() => {
-    if (searchParams.get('record') !== '1') return
+    if (!recordMode) return
     startCamera()
-  }, [searchParams])
+  }, [recordMode])
+
+  useEffect(() => {
+    if (!recordMode || !cameraOn) return
+    document.getElementById('camera-start')?.scrollIntoView({ block: 'center' })
+  }, [recordMode, cameraOn])
 
   // Prefill from repurpose tool (Create post / Schedule CTAs)
   useEffect(() => {
@@ -743,6 +750,7 @@ function CreatePostInner() {
         <main className="flex-1 min-w-0 p-4 sm:p-6">
           <div className="max-w-4xl mx-auto space-y-6">
 
+            {!recordMode && (
             <div className="bg-gray-800 p-4 sm:p-6 rounded-lg border border-gray-700">
               <h2 className="text-lg font-semibold text-white mb-3">How to create</h2>
               <ol className="space-y-2 text-sm text-gray-200 leading-relaxed">
@@ -752,8 +760,10 @@ function CreatePostInner() {
                 <li>4. Pick platforms, add hashtags if you want, then tap <span className="font-semibold text-white">Publish</span> or <span className="font-semibold text-white">Schedule</span>.</li>
               </ol>
             </div>
+            )}
 
             {/* Content Editor */}
+            {!recordMode && (
             <div className="bg-gray-800 p-4 sm:p-6 rounded-lg border border-gray-700">
               <h3 className="text-lg font-semibold mb-4">Write this for me</h3>
               <div className="mb-4">
@@ -769,7 +779,9 @@ function CreatePostInner() {
                 className="w-full h-40 bg-gray-700 border border-gray-600 rounded-lg p-4 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-optimist-500 resize-none"
               />
             </div>
+            )}
 
+            {!recordMode && (
             <div className="bg-gray-800 p-4 sm:p-6 rounded-lg border border-gray-700">
               <label htmlFor="draft-title" className="mb-2 block text-sm font-medium text-white">
                 Title
@@ -783,6 +795,7 @@ function CreatePostInner() {
                 className="w-full rounded-lg border border-gray-600 bg-gray-700 p-3 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-optimist-500"
               />
             </div>
+            )}
 
             {/* Media Upload */}
             <div className="bg-gray-800 p-4 sm:p-6 rounded-lg border border-gray-700">
@@ -818,7 +831,7 @@ function CreatePostInner() {
                   <video ref={liveVideoRef} muted playsInline autoPlay className="w-full max-h-64 bg-black" />
                   <div className="flex gap-2 p-3 bg-gray-800">
                     {!recording ? (
-                      <button type="button" onClick={startRecording} className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white">
+                      <button id="camera-start" type="button" onClick={startRecording} className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white">
                         Start video
                       </button>
                     ) : (
@@ -864,6 +877,22 @@ function CreatePostInner() {
                 </div>
               )}
             </div>
+
+            {recordMode && (
+            <div className="bg-gray-800 p-4 sm:p-6 rounded-lg border border-gray-700">
+              <label htmlFor="draft-title-record" className="mb-2 block text-sm font-medium text-white">
+                Title
+              </label>
+              <input
+                id="draft-title-record"
+                type="text"
+                value={draftTitle}
+                onChange={(e) => setDraftTitle(e.target.value)}
+                placeholder="Name this so you can find it later"
+                className="w-full rounded-lg border border-gray-600 bg-gray-700 p-3 text-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-optimist-500"
+              />
+            </div>
+            )}
 
             <div className="bg-gray-800 p-4 sm:p-6 rounded-lg border border-gray-700">
               <h3 className="text-lg font-semibold mb-4">Platforms</h3>
