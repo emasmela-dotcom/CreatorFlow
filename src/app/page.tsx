@@ -56,6 +56,9 @@ export default function HomePage() {
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
                 CreatorFlow365 is a repurposing tool. One piece of content gets a new shape so each platform can accept it.
               </p>
+              <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
+                A creator has one piece of content. Each platform wants its own length, shape, and style. CreatorFlow formats that same piece to fit the platform they pick, so they do not have to rebuild it by hand.
+              </p>
               <div className="mb-6 max-w-2xl mx-auto rounded-2xl border border-[#e4e4ef] bg-white px-6 py-5 shadow-sm text-left">
                 <p className="text-lg font-semibold text-[#312e81]">Your content. Your way.</p>
                 <p className="mt-2 text-base text-[#1c1b2e] leading-relaxed">
