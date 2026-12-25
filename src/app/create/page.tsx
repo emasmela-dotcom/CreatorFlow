@@ -807,14 +807,15 @@ function CreatePostInner() {
                 className="hidden"
                 id="media-upload"
               />
+              {!cameraOn && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={cameraOn ? stopCamera : startCamera}
+                  onClick={startCamera}
                   className="flex flex-col items-center justify-center gap-2 rounded-lg border border-gray-600 bg-gray-700 px-4 py-6 text-center hover:bg-gray-600"
                 >
                   <Camera className="h-8 w-8 text-white" />
-                  <span className="font-medium text-white">{cameraOn ? 'Close camera' : 'Record'}</span>
+                  <span className="font-medium text-white">Record</span>
                   <span className="text-sm text-gray-200">Uses your camera here</span>
                 </button>
                 <label
@@ -826,20 +827,40 @@ function CreatePostInner() {
                   <span className="text-sm text-gray-200">Pick a file you already have</span>
                 </label>
               </div>
+              )}
               {cameraOn && (
-                <div className="mt-4 overflow-hidden rounded-lg border border-gray-600 bg-black">
-                  <video ref={liveVideoRef} muted playsInline autoPlay className="w-full max-h-64 bg-black" />
-                  <div className="flex gap-2 p-3 bg-gray-800">
-                    {!recording ? (
-                      <button id="camera-start" type="button" onClick={startRecording} className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white">
-                        Start video
-                      </button>
-                    ) : (
-                      <button type="button" onClick={stopRecording} className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white">
-                        Stop video
-                      </button>
-                    )}
+                <div className="flex flex-col gap-3">
+                  <button
+                    type="button"
+                    onClick={stopCamera}
+                    className="flex flex-col items-center justify-center gap-2 rounded-lg border border-gray-600 bg-gray-700 px-4 py-6 text-center hover:bg-gray-600"
+                  >
+                    <Camera className="h-8 w-8 text-white" />
+                    <span className="font-medium text-white">Close camera</span>
+                    <span className="text-sm text-gray-200">Uses your camera here</span>
+                  </button>
+                  <div className="overflow-hidden rounded-lg border border-gray-600 bg-black">
+                    <video ref={liveVideoRef} muted playsInline autoPlay className="w-full max-h-64 bg-black" />
+                    <div className="flex gap-2 p-3 bg-gray-800">
+                      {!recording ? (
+                        <button id="camera-start" type="button" onClick={startRecording} className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white">
+                          Start video
+                        </button>
+                      ) : (
+                        <button type="button" onClick={stopRecording} className="rounded-md bg-red-600 px-3 py-2 text-sm font-semibold text-white">
+                          Stop video
+                        </button>
+                      )}
+                    </div>
                   </div>
+                  <label
+                    htmlFor="media-upload"
+                    className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-lg border border-gray-600 bg-gray-700 px-4 py-6 text-center hover:bg-gray-600"
+                  >
+                    <Image className="h-8 w-8 text-white" />
+                    <span className="font-medium text-white">Upload</span>
+                    <span className="text-sm text-gray-200">Pick a file you already have</span>
+                  </label>
                 </div>
               )}
               {videoUploading && <p className="mt-3 text-sm text-white">Sending video…</p>}
