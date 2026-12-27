@@ -49,6 +49,17 @@ export default function SeoSiteFooter({ className = '' }: { className?: string }
         >
           Pricing
         </Link>
+        <span className="text-gray-600" aria-hidden="true">
+          ·
+        </span>
+        <a
+          href="https://www.instagram.com/creatorflow365/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block text-sm text-optimist-300 hover:text-optimist-200 transition-colors"
+        >
+          Instagram
+        </a>
       </nav>
     </footer>
   )
