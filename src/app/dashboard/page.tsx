@@ -1374,9 +1374,7 @@ export default function Dashboard() {
   const navButtons = (
     <div className="inline-flex items-start gap-1.5">
       <div className="inline-flex items-center gap-1.5 shrink-0">
-        <button className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${activeTab === 'overview' ? 'bg-optimist-600' : 'hover:bg-gray-700'}`} onClick={() => setActiveTab('overview')}>Overview</button>
         {aiModelsSection}
-
       </div>
       <div className="inline-flex flex-col items-start gap-0.5">
         <div className="flex flex-nowrap items-center justify-start gap-1.5 overflow-visible">
@@ -1467,7 +1465,6 @@ export default function Dashboard() {
             <div className="hidden lg:block w-full">
               <nav className="inline-flex items-start gap-1.5" aria-label="Dashboard sections">
                 <div className="inline-flex items-center gap-1.5 shrink-0">
-                  <button className={`inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${activeTab === 'overview' ? 'bg-optimist-600' : 'hover:bg-gray-700'}`} onClick={() => setActiveTab('overview')}>Overview</button>
                   {aiModelsSection}
                 </div>
                 <div className="inline-flex flex-col items-start gap-0.5">
