@@ -25,8 +25,12 @@ export default function HomeButton() {
   }, [pathname])
 
   const handleHome = useCallback(() => {
+    if (pathname === '/dashboard') {
+      window.dispatchEvent(new Event('creatorflow-go-overview'))
+      return
+    }
     router.push('/dashboard')
-  }, [router])
+  }, [pathname, router])
 
   if (!signedIn) return null
 

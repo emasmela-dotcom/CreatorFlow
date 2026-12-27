@@ -1270,6 +1270,15 @@ export default function Dashboard() {
     setMobileNavOpen(false)
   }
 
+  useEffect(() => {
+    const goOverview = () => {
+      setActiveTab('overview')
+      setMobileNavOpen(false)
+    }
+    window.addEventListener('creatorflow-go-overview', goOverview)
+    return () => window.removeEventListener('creatorflow-go-overview', goOverview)
+  }, [])
+
   const uniquePosts = Array.from(new Map(posts.map((p) => [p.id, p])).values())
   const contentSearch = headerSearch.trim().toLowerCase()
   const visiblePosts = uniquePosts.filter((p) => {
