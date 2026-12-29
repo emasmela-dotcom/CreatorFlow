@@ -60,6 +60,17 @@ export default function SeoSiteFooter({ className = '' }: { className?: string }
         >
           Instagram
         </a>
+        <span className="text-gray-600" aria-hidden="true">
+          ·
+        </span>
+        <a
+          href="https://join.slack.com/t/creatorflow365/shared_invite/zt-4m8glbjfq-S0lJliBqvuu4iIxpp76LKA"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block text-sm text-optimist-300 hover:text-optimist-200 transition-colors"
+        >
+          Join Slack
+        </a>
       </nav>
     </footer>
   )
