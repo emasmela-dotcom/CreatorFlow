@@ -35,7 +35,7 @@ const schemaOrgJsonLd = {
       '@type': 'Organization',
       name: 'CreatorFlow365',
       url: SITE_ORIGIN,
-      sameAs: [SITE_ORIGIN, 'https://www.instagram.com/creatorflow365/'],
+      sameAs: [SITE_ORIGIN],
     },
     {
       '@type': 'SoftwareApplication',

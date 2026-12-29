@@ -1744,6 +1744,16 @@ export default function Dashboard() {
                   Interactive utility tools
                 </a>
               ) : null}
+              {token ? (
+                <a
+                  href="https://join.slack.com/t/creatorflow365/shared_invite/zt-4m8glbjfq-S0lJliBqvuu4iIxpp76LKA"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center rounded-lg bg-optimist-600 px-4 py-3 text-base font-semibold text-white hover:bg-optimist-500 transition-colors w-full min-h-[44px]"
+                >
+                  Join CreatorFlow365 on Slack
+                </a>
+              ) : null}
               <div className="mb-6 hidden lg:block rounded-2xl bg-gray-800/60 ring-1 ring-optimist-800/50 p-5 border border-gray-700">
                 <h3 className="text-lg font-semibold text-white">Documents workspace</h3>
                 <p className="mt-1 text-sm text-gray-300">
