@@ -239,11 +239,14 @@ function PerformancePredictorUI({ token }: { token: string }) {
   const [platform, setPlatform] = useState('instagram')
   const [loading, setLoading] = useState(false)
   const [prediction, setPrediction] = useState<any>(null)
+  const [error, setError] = useState('')
 
   const predict = async () => {
     if (!content.trim()) return
 
     setLoading(true)
+    setError('')
+    setPrediction(null)
     try {
       const res = await fetch('/api/predict-performance', {
         method: 'POST',
@@ -256,9 +259,12 @@ function PerformancePredictorUI({ token }: { token: string }) {
       const data = await res.json()
       if (data.success) {
         setPrediction(data.prediction)
+      } else {
+        setError(data.error || 'Could not predict performance.')
       }
     } catch (error) {
       console.error('Prediction error:', error)
+      setError('Could not predict performance. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -296,7 +302,6 @@ function PerformancePredictorUI({ token }: { token: string }) {
             onChange={(e) => setContent(e.target.value)}
             placeholder="Enter your post content..."
             className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded text-white min-h-[120px]"
-            onBlur={predict}
           />
         </div>
 
@@ -308,8 +313,15 @@ function PerformancePredictorUI({ token }: { token: string }) {
           {loading ? 'Predicting...' : 'Predict Performance'}
         </button>
 
+        {error && (
+          <p role="alert" className="text-sm text-red-300">{error}</p>
+        )}
+
         {prediction && (
           <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-700">
+            {prediction.note && (
+              <p className="text-sm text-yellow-200 mb-3">{prediction.note}</p>
+            )}
             <div className="grid grid-cols-3 gap-4 mb-4">
               <div>
                 <div className="text-sm text-gray-300">Predicted Engagement</div>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { verifyAuth } from '@/lib/auth'
-import { predictContentPerformance, savePrediction } from '@/lib/performancePredictor'
+import { predictContentPerformance, savePrediction, PredictionError } from '@/lib/performancePredictor'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,6 +43,9 @@ export async function POST(request: NextRequest) {
     })
   } catch (error: any) {
     console.error('Performance prediction error:', error)
+    if (error instanceof PredictionError) {
+      return NextResponse.json({ error: error.message }, { status: error.status })
+    }
     return NextResponse.json(
       { error: error.message || 'Failed to predict performance' },
       { status: 500 }
