@@ -1,5 +1,6 @@
 import { canMakeAICall } from '@/lib/usageTracking'
 import { FREE_BUILD_PHASE } from '@/lib/aiUsagePolicy'
+import { hasClaudeCredits, recordClaudeUsage } from '@/lib/claudeCredits'
 
 export type AIProvider = 'groq' | 'grok' | 'openai' | 'claude'
 
@@ -395,6 +396,23 @@ export async function callClaude(options: CallLLMOptions): Promise<CallLLMResult
     .filter((m) => m.role !== 'system')
     .map((m) => ({ role: m.role as 'user' | 'assistant', content: m.content }))
 
+  try {
+    if (!(await hasClaudeCredits())) {
+      return {
+        ok: false,
+        code: 'USAGE_LIMIT',
+        error: 'Claude credits are used up. Add credits to keep using Claude.',
+      }
+    }
+  } catch (err) {
+    console.error('Error checking Claude credits:', err)
+    return {
+      ok: false,
+      code: 'PROVIDER_ERROR',
+      error: 'Unable to check Claude credits.',
+    }
+  }
+
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), 60000)
 
@@ -428,6 +446,17 @@ export async function callClaude(options: CallLLMOptions): Promise<CallLLMResult
     }
 
     const data = await res.json()
+
+    // Anthropic bills every successful response, even one with no text
+    const inputTokens = data.usage?.input_tokens
+    const outputTokens = data.usage?.output_tokens
+    try {
+      await recordClaudeUsage(inputTokens, outputTokens)
+    } catch (err) {
+      // The call is already paid for, so still return the reply
+      console.error('Claude usage not recorded:', { inputTokens, outputTokens }, err)
+    }
+
     const text = Array.isArray(data.content)
       ? data.content
           .filter((part: { type?: string; text?: string }) => part.type === 'text' && part.text)
