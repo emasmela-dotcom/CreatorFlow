@@ -367,6 +367,7 @@ function BrandVoiceUI({ token }: { token: string }) {
   const analyze = async () => {
     setLoading(true)
     setError('')
+    setProfile(null)
     try {
       const res = await fetch('/api/brand-voice/analyze', {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -395,6 +396,8 @@ function BrandVoiceUI({ token }: { token: string }) {
   const checkMatch = async () => {
     if (!content.trim()) return
     setLoading(true)
+    setError('')
+    setMatchResult(null)
     try {
       const res = await fetch('/api/brand-voice/check', {
         method: 'POST',
@@ -407,9 +410,12 @@ function BrandVoiceUI({ token }: { token: string }) {
       const data = await res.json()
       if (data.success) {
         setMatchResult(data)
+      } else {
+        setError(data.error || 'Could not check the match')
       }
     } catch (error) {
       console.error('Check error:', error)
+      setError('Could not check the match')
     } finally {
       setLoading(false)
     }
@@ -437,9 +443,12 @@ function BrandVoiceUI({ token }: { token: string }) {
 
       {profile && (
         <div className="bg-gray-900/50 rounded-lg p-4 border border-gray-700">
+          {profile.note && <p className="text-sm text-yellow-200 mb-3">{profile.note}</p>}
           <div className="mb-3">
             <div className="text-sm text-gray-300">Consistency Score</div>
-            <div className="text-3xl font-bold text-white">{profile.consistencyScore}%</div>
+            <div className="text-3xl font-bold text-white">
+              {profile.consistencyScore === null ? 'Not enough writing' : `${profile.consistencyScore}%`}
+            </div>
           </div>
           <div className="space-y-2">
             <div>
@@ -461,7 +470,6 @@ function BrandVoiceUI({ token }: { token: string }) {
           onChange={(e) => setContent(e.target.value)}
           placeholder="Enter content to check..."
           className="w-full px-3 py-2 bg-gray-800 border border-gray-600 rounded text-white min-h-[100px]"
-          onBlur={checkMatch}
         />
         <button
           type="button"
@@ -484,9 +492,10 @@ function BrandVoiceUI({ token }: { token: string }) {
               <AlertCircle className="w-5 h-5 text-yellow-400" />
             )}
             <span className="font-semibold text-white">
-              Match Score: {matchResult.score}%
+              Match Score: {matchResult.score === null ? 'Not enough writing' : `${matchResult.score}%`}
             </span>
           </div>
+          {matchResult.note && <p className="text-sm text-yellow-200 mb-2">{matchResult.note}</p>}
           {matchResult.suggestions && (
             <ul className="space-y-1 text-sm text-gray-300">
               {matchResult.suggestions.map((s: string, i: number) => (
