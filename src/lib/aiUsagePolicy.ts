@@ -54,4 +54,4 @@ export function getUserDailyLimit(userId: string): number {
 export const CLAUDE_WRITES_PER_DAY = 2
 
 /** Longest Claude answer, in words. Change the cap here. */
-export const CLAUDE_MAX_WORDS = 100
+export const CLAUDE_MAX_WORDS = 250
