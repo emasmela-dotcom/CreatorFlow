@@ -19,6 +19,7 @@ import MoreAiToolsRow from '@/components/MoreAiToolsRow'
 import AiCoachCorner from '@/components/AiCoachCorner'
 import PlanPeople from '@/components/PlanPeople'
 import ClaudeCorner from '@/components/ClaudeCorner'
+import ClaudeCreditsPanel from '@/components/ClaudeCreditsPanel'
 import { canUsePaidTools } from '@/lib/aiUsagePolicy'
 import { DRAFT_FORMATS, SAVED_VIDEO, isSampleId, type SampleId } from '@/lib/homepageSample'
 import LockedContentBadge, { LockedContentIcon } from '@/components/LockedContentBadge'
@@ -1735,6 +1736,7 @@ export default function Dashboard() {
           
           {activeTab === 'overview' && (
             <div className="space-y-6">
+              <ClaudeCreditsPanel />
               {token ? <PlanPeople token={token} /> : null}
               {token ? (
                 <a
