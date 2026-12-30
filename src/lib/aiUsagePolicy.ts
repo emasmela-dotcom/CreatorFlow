@@ -51,7 +51,7 @@ export function getUserDailyLimit(userId: string): number {
 }
 
 /** Claude writes allowed per plan per calendar day. Raise this number later. */
-export const CLAUDE_WRITES_PER_DAY = 2
+export const CLAUDE_WRITES_PER_DAY = 4
 
 /** Longest Claude answer, in words. Change the cap here. */
 export const CLAUDE_MAX_WORDS = 250

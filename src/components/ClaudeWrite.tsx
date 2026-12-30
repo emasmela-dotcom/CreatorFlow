@@ -48,7 +48,7 @@ export default function ClaudeWrite({ token, onDraft, locked = false }: ClaudeWr
     return (
       <div className="rounded-lg border border-optimist-500 bg-gray-900 p-4">
         <p className="mb-2 text-sm font-semibold text-white">Claude <span className="text-[10px] font-semibold uppercase tracking-wide text-optimist-400">Paid</span></p>
-        <p className="mb-3 text-sm text-gray-200">Type what you want. Get a draft you can edit. 2 writes per day for the whole plan.</p>
+        <p className="mb-3 text-sm text-gray-200">Type what you want. Get a draft you can edit. 4 writes per day for the whole plan.</p>
         <p className="mb-3 text-sm text-gray-300">You can see this tool. Use starts when you pay.</p>
         <a
           href="/select-plan"
@@ -63,7 +63,7 @@ export default function ClaudeWrite({ token, onDraft, locked = false }: ClaudeWr
   return (
     <div className="rounded-lg border border-optimist-500 bg-gray-900 p-4">
       <p className="mb-2 text-sm font-semibold text-white">Claude</p>
-      <p className="mb-3 text-sm text-gray-200">2 writes per day for the whole plan. Add-on.</p>
+      <p className="mb-3 text-sm text-gray-200">4 writes per day for the whole plan. Add-on.</p>
       <textarea
         value={topic}
         onChange={(e) => setTopic(e.target.value)}
