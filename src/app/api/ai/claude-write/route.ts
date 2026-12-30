@@ -2,10 +2,22 @@ import { NextRequest, NextResponse } from 'next/server'
 import { verifyAuth } from '@/lib/auth'
 import { canMakeClaudeCall, logAICall } from '@/lib/usageTracking'
 import { callClaude } from '@/lib/ai/llm'
-import { canUsePaidTools } from '@/lib/aiUsagePolicy'
+import { canUsePaidTools, CLAUDE_MAX_WORDS } from '@/lib/aiUsagePolicy'
 import { db } from '@/lib/db'
 
 export const dynamic = 'force-dynamic'
+
+/** Cuts text to the word cap, ending on a full sentence or line when one is close enough. */
+function limitWords(text: string, maxWords: number): string {
+  const words = Array.from(text.matchAll(/\S+/g))
+  if (words.length <= maxWords) return text
+
+  const last = words[maxWords - 1]
+  const cut = text.slice(0, (last.index ?? 0) + last[0].length)
+  const sentence = cut.match(/^[\s\S]*(?:[.!?]["'”’)]*(?=\s|$)|(?=\n))/)?.[0].trimEnd()
+
+  return sentence && sentence.length >= cut.length * 0.6 ? sentence : cut
+}
 
 export async function POST(request: NextRequest) {
   const user = await verifyAuth(request)
@@ -51,12 +63,12 @@ export async function POST(request: NextRequest) {
   const result = await callClaude({
     userId: user.userId,
     temperature: 0.7,
-    maxTokens: 1024,
+    // Stops Anthropic generating (and billing) far past the word cap
+    maxTokens: Math.ceil(CLAUDE_MAX_WORDS * 2.5),
     messages: [
       {
         role: 'system',
-        content:
-          'You write social posts for CreatorFlow365. Stay on the topic. Write a full draft the user can edit. Do not invent unrelated subjects.',
+        content: `You write social posts for CreatorFlow365. Stay on the topic. Write a full draft the user can edit, in ${CLAUDE_MAX_WORDS} words or fewer. Do not invent unrelated subjects.`,
       },
       {
         role: 'user',
@@ -72,5 +84,5 @@ export async function POST(request: NextRequest) {
 
   await logAICall(limit.planOwnerId, 'Claude', '/api/ai/claude-write')
 
-  return NextResponse.json({ success: true, content: result.text })
+  return NextResponse.json({ success: true, content: limitWords(result.text, CLAUDE_MAX_WORDS) })
 }
