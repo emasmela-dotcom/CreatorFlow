@@ -390,7 +390,7 @@ export async function callClaude(options: CallLLMOptions): Promise<CallLLMResult
     }
   }
 
-  const model = options.model || process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-5-20250929'
+  const model = options.model || process.env.ANTHROPIC_MODEL || 'claude-sonnet-5-6'
   const system = options.messages.find((m) => m.role === 'system')?.content
   const messages = options.messages
     .filter((m) => m.role !== 'system')
@@ -426,8 +426,10 @@ export async function callClaude(options: CallLLMOptions): Promise<CallLLMResult
       },
       body: JSON.stringify({
         model,
-        max_tokens: options.maxTokens ?? 1024,
-        temperature: options.temperature ?? 0.7,
+        // Thinking cannot be turned off and counts toward max_tokens, so leave room for it
+        max_tokens: (options.maxTokens ?? 1024) + 1024,
+        output_config: { effort: 'low' },
+        // No temperature: this model returns a 400 error if it is sent
         ...(system ? { system } : {}),
         messages,
       }),

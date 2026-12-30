@@ -1,9 +1,9 @@
 import { db } from './db'
 
 // USD per 1,000,000 tokens. These MUST match the current Anthropic price page
-// for the model in use (ANTHROPIC_MODEL). Set for claude-sonnet-4-6.
-const INPUT_USD_PER_MILLION_TOKENS = 3
-const OUTPUT_USD_PER_MILLION_TOKENS = 15
+// for the model in use (ANTHROPIC_MODEL). Set for claude-sonnet-5-6.
+const INPUT_USD_PER_MILLION_TOKENS = 2
+const OUTPUT_USD_PER_MILLION_TOKENS = 10
 
 let tableReady = false
 
