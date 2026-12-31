@@ -1229,9 +1229,7 @@ export default function Dashboard() {
 
   const analytics = {
     totalFollowers: 125000,
-    engagementRate: 4.2,
-    reach: 45000,
-    impressions: 180000
+    engagementRate: 4.2
   }
 
   useEffect(() => {
@@ -1772,64 +1770,6 @@ export default function Dashboard() {
                   Open Documents
                 </button>
               </div>
-              <div className="hide-on-phone-upright grid grid-cols-1 md:grid-cols-4 gap-6">
-                <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-gray-300 text-sm">Total Followers</p>
-                      <p className="text-2xl font-bold">{analytics.totalFollowers.toLocaleString()}</p>
-                    </div>
-                    <Users className="w-8 h-8 text-blue-400" />
-                  </div>
-                  <div className="flex items-center mt-2 text-green-400 text-sm">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    +12% this month
-                  </div>
-                </div>
-
-                <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-gray-300 text-sm">Engagement Rate</p>
-                      <p className="text-2xl font-bold">{analytics.engagementRate}%</p>
-                    </div>
-                    <BarChart3 className="w-8 h-8 text-optimist-400" />
-                  </div>
-                  <div className="flex items-center mt-2 text-green-400 text-sm">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    +0.8% this month
-                  </div>
-                </div>
-
-                <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-gray-300 text-sm">Reach</p>
-                      <p className="text-2xl font-bold">{analytics.reach.toLocaleString()}</p>
-                    </div>
-                    <TrendingUp className="w-8 h-8 text-green-400" />
-                  </div>
-                  <div className="flex items-center mt-2 text-green-400 text-sm">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    +18% this month
-                  </div>
-                </div>
-
-                <div className="bg-gray-800 p-6 rounded-lg border border-gray-700">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-gray-300 text-sm">Impressions</p>
-                      <p className="text-2xl font-bold">{analytics.impressions.toLocaleString()}</p>
-                    </div>
-                    <BarChart3 className="w-8 h-8 text-optimist-400" />
-                  </div>
-                  <div className="flex items-center mt-2 text-green-400 text-sm">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    +25% this month
-                  </div>
-                </div>
-              </div>
-
               <div className="hidden lg:block">
                 <MoreAiToolsRow token={token} locked={!canUsePaid} />
               </div>
