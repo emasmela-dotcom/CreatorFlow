@@ -370,6 +370,7 @@ function BrandVoiceUI({ token }: { token: string }) {
     setProfile(null)
     try {
       const res = await fetch('/api/brand-voice/analyze', {
+        cache: 'no-store',
         headers: { 'Authorization': `Bearer ${token}` }
       })
       const text = await res.text()
@@ -401,6 +402,7 @@ function BrandVoiceUI({ token }: { token: string }) {
     try {
       const res = await fetch('/api/brand-voice/check', {
         method: 'POST',
+        cache: 'no-store',
         headers: {
           'Content-Type': 'application/json',
           'Authorization': `Bearer ${token}`
