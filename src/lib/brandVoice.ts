@@ -191,15 +191,30 @@ export async function analyzeBrandVoice(userId: string): Promise<BrandVoiceProfi
     return { tone: [], style: [], commonPhrases: [], wordChoice: [], consistencyScore: null, note }
   }
 
-  const reply = await askAI(
-    userId,
-    'You describe a writer\'s voice from their samples. Shape: {"tone":[string],"style":[string],"consistency":number,"phrases":[string]}. tone and style hold 2 to 4 short plain words each. phrases holds up to 5 short bits of wording that really appears in the samples. consistency is 0 to 100: how alike the samples sound.',
-    numbered(samples)
-  )
+  const system =
+    'You describe a writer\'s voice from their samples. Shape: {"tone":[string],"style":[string],"consistency":number,"phrases":[string]}. tone and style must EACH hold 2 to 4 real describing words that fit these samples. Empty lists are not allowed. Even if the samples are few, short or mixed, describe how they sound. phrases holds up to 5 short bits of wording that really appears in the samples. consistency is 0 to 100: how alike the samples sound.'
 
-  const tone = toList(field(reply, 'tone'), 4, /[,;\n]/)
-  const style = toList(field(reply, 'style'), 4, /[,;\n]/)
-  if (!tone.length || !style.length) unreadable(reply)
+  const describe = async (instructions: string) => {
+    const reply = await askAI(userId, instructions, numbered(samples))
+    return {
+      reply,
+      tone: toList(field(reply, 'tone'), 4, /[,;\n]/),
+      style: toList(field(reply, 'style'), 4, /[,;\n]/),
+    }
+  }
+
+  let answer = await describe(system)
+  if (!answer.tone.length || !answer.style.length) {
+    answer = await describe(
+      `${system} Your last answer left tone or style empty. Fill both with at least 2 words each.`
+    )
+  }
+
+  const { reply, tone, style } = answer
+  if (!tone.length || !style.length) {
+    console.error('Brand voice sample lengths:', samples.map((text) => text.length).join(', '))
+    unreadable(reply)
+  }
 
   return {
     tone,
