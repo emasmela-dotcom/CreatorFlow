@@ -100,6 +100,9 @@ function FeatureHelpBlock({ featureId }: { featureId: string }) {
         <p><span className="text-white font-medium">When:</span> {help.when}</p>
         <p><span className="text-white font-medium">Why:</span> {help.why}</p>
         <p><span className="text-white font-medium">How:</span> {help.how}</p>
+        {featureId === 'cross-platform' && (
+          <p>A new user has to connect each platform on their own account first. If they skip that, Sync will say the platform is not connected.</p>
+        )}
       </div>
     </div>
   )
