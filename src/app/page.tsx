@@ -184,17 +184,16 @@ export default function HomePage() {
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-left">
                 {FEATURED_PAID_TOOLS.map((tool) => (
-                  <a
+                  <div
                     key={tool.name}
-                    href="/select-plan"
-                    className="p-5 rounded-2xl bg-white border border-[#e4e4ef] shadow-sm hover:border-[#4338ca] transition-colors"
+                    className="p-5 rounded-2xl bg-white border border-[#e4e4ef] shadow-sm"
                   >
                     <div className="flex items-center justify-between gap-2 mb-2">
                       <h4 className="font-semibold text-[#1c1b2e]">{tool.name}</h4>
                       <span className="text-[10px] font-semibold uppercase tracking-wide text-[#3730a3]">Paid</span>
                     </div>
                     <p className="text-sm text-[#3f3f50]">{tool.blurb}</p>
-                  </a>
+                  </div>
                 ))}
               </div>
             </div>
