@@ -178,21 +178,21 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <h3 className="text-2xl font-bold mt-10 mb-2 text-[#1c1b2e]">Tools in the app</h3>
-              <p className="text-[#3f3f50] mb-4 max-w-xl mx-auto">
+              <h3 className="text-2xl font-bold mt-6 mb-1 text-[#1c1b2e]">Tools in the app</h3>
+              <p className="text-[#3f3f50] mb-2 max-w-xl mx-auto">
                 You can see every paid tool. Use starts when you pay.
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2 text-left">
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-1 text-left">
                 {FEATURED_PAID_TOOLS.map((tool) => (
                   <div
                     key={tool.name}
-                    className="p-3 rounded-2xl bg-white border border-[#e4e4ef] shadow-sm"
+                    className="px-2.5 py-1.5 rounded-lg bg-white border border-[#e4e4ef] shadow-sm"
                   >
-                    <div className="flex items-center justify-between gap-2 mb-1">
+                    <div className="flex items-center justify-between gap-2">
                       <h4 className="font-semibold text-[#1c1b2e]">{tool.name}</h4>
                       <span className="text-[10px] font-semibold uppercase tracking-wide text-[#3730a3]">Paid</span>
                     </div>
-                    <p className="text-sm text-[#3f3f50]">{tool.blurb}</p>
+                    <p className="text-sm text-[#3f3f50] leading-snug">{tool.blurb}</p>
                   </div>
                 ))}
               </div>
