@@ -7,7 +7,7 @@ import { useAnalytics } from '@/components/AnalyticsProvider'
 import { HOMEPAGE_FAQ_PAIRS } from '@/lib/seo/homepageFaq'
 import { FEATURED_PAID_TOOLS } from '@/lib/toolsByPlan'
 import { faqPageJsonLd } from '@/lib/seo/faqJsonLd'
-import { DRAFT_FORMATS, sampleHref } from '@/lib/homepageSample'
+import { DRAFT_FORMATS } from '@/lib/homepageSample'
 
 export default function HomePage() {
   useAnalytics()
@@ -71,14 +71,13 @@ export default function HomePage() {
               <div className="mb-10 text-left">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                   {DRAFT_FORMATS.map((item) => (
-                    <a
+                    <div
                       key={item.id}
-                      href={sampleHref(item.id)}
-                      className="block rounded-2xl border border-[#e4e4ef] bg-white p-4 shadow-sm hover:border-[#4338ca]"
+                      className="block rounded-2xl border border-[#e4e4ef] bg-white p-4 shadow-sm"
                     >
                       <p className="text-sm font-semibold text-[#312e81]">{item.name}</p>
                       <p className="mt-2 text-sm text-[#1c1b2e] whitespace-pre-line line-clamp-6">{item.text}</p>
-                    </a>
+                    </div>
                   ))}
                 </div>
               </div>
