@@ -56,37 +56,37 @@ export default function HomePage() {
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
                 Make the content once. CreatorFlow365 adjusts it so it’s ready for that platform’s specifications, then you post.
               </p>
-              <div className="mb-6 max-w-2xl mx-auto rounded-2xl border border-[#e4e4ef] bg-white px-6 py-5 shadow-sm text-left">
+              <div className="mb-3 max-w-2xl mx-auto rounded-lg border border-[#e4e4ef] bg-white px-2.5 py-1.5 shadow-sm text-left">
                 <p className="text-lg font-semibold text-[#312e81]">Your content. Your way.</p>
-                <p className="mt-2 text-base text-[#1c1b2e] leading-relaxed">
+                <p className="mt-1 text-base text-[#1c1b2e] leading-snug">
                   You do not have to make the content in CreatorFlow. Upload a photo, video, or words you already have. CreatorFlow can also create the content with you, if you want that help.
                 </p>
-                <p className="mt-2 text-base text-[#1c1b2e] leading-relaxed">
+                <p className="mt-1 text-base text-[#1c1b2e] leading-snug">
                   Save it once. Shape it for each platform. Edit it before it goes out.
                 </p>
               </div>
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
                 Open CreatorFlow on your phone. Make your video and other content here. Come back anytime and change what you saved.
               </p>
-              <div className="mb-10 text-left">
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="mb-3 text-left">
+                <div className="grid grid-cols-1 gap-1 sm:grid-cols-3">
                   {DRAFT_FORMATS.map((item) => (
                     <div
                       key={item.id}
-                      className="block rounded-2xl border border-[#e4e4ef] bg-white p-4 shadow-sm"
+                      className="block rounded-lg border border-[#e4e4ef] bg-white px-2.5 py-1.5 shadow-sm"
                     >
                       <p className="text-sm font-semibold text-[#312e81]">{item.name}</p>
-                      <p className="mt-2 text-sm text-[#1c1b2e] whitespace-pre-line line-clamp-6">{item.text}</p>
+                      <p className="mt-1 text-sm leading-snug text-[#1c1b2e] whitespace-pre-line line-clamp-6">{item.text}</p>
                     </div>
                   ))}
                 </div>
               </div>
-              <div className="mb-10 max-w-2xl mx-auto rounded-2xl border border-[#c7d2fe] bg-[#eef2ff] px-6 py-5 shadow-sm">
+              <div className="mb-4 max-w-2xl mx-auto rounded-lg border border-[#c7d2fe] bg-[#eef2ff] px-2.5 py-1.5 shadow-sm">
                 <p className="text-lg font-semibold text-[#312e81]">One draft, many platforms.</p>
-                <p className="mt-1 text-sm text-[#1c1b2e] leading-relaxed">
+                <p className="mt-1 text-sm text-[#1c1b2e] leading-snug">
                   Save your original. Format it for every platform we support. Copy and post.
                 </p>
-                <p className="mt-3 text-sm text-[#1c1b2e] leading-relaxed">
+                <p className="mt-1 text-sm text-[#1c1b2e] leading-snug">
                   <strong className="text-[#1c1b2e]">Create a free account to use AI Coach</strong> — Groq AI runs under AI Coach. Captions and quick tips. No per-word fees. Advanced AI on paid plans shortly.
                 </p>
               </div>
@@ -147,20 +147,20 @@ export default function HomePage() {
           </section>
 
           {/* Platforms / What you get */}
-          <section id="tools" className="py-20 px-6 scroll-mt-24">
+          <section id="tools" className="py-8 px-6 scroll-mt-24">
             <div className="max-w-5xl mx-auto text-center">
-              <h2 className="text-3xl font-bold mb-4 text-[#1c1b2e]">One workspace. Every platform.</h2>
-              <p className="text-[#3f3f50] mb-10 max-w-xl mx-auto">Save once on Create/Upload. Format for any major platform when you need it—without switching apps.</p>
+              <h2 className="text-3xl font-bold mb-2 text-[#1c1b2e]">One workspace. Every platform.</h2>
+              <p className="text-[#3f3f50] mb-4 max-w-xl mx-auto">Save once on Create/Upload. Format for any major platform when you need it—without switching apps.</p>
 
-              <div className="flex flex-wrap justify-center gap-2 mb-16">
+              <div className="flex flex-wrap justify-center gap-2 mb-4">
                 {['Instagram', 'TikTok', 'X / Twitter', 'LinkedIn', 'YouTube', 'Facebook', 'Threads', 'Pinterest', 'Bluesky', 'Reddit', 'Snapchat', 'Mastodon', 'Discord', 'Telegram', 'Tumblr', 'WordPress', 'Twitch'].map((p) => (
                   <span key={p} className="px-3 py-1.5 rounded-full bg-white border border-[#e4e4ef] text-[#312e81] text-sm shadow-sm">{p}</span>
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                <div className="p-5 rounded-2xl bg-white border border-[#e4e4ef] shadow-sm">
-                  <h3 className="font-semibold text-[#1c1b2e] mb-2">Create/Upload</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-1 text-left">
+                <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#e4e4ef] shadow-sm">
+                  <h3 className="font-semibold text-[#1c1b2e]">Create/Upload</h3>
                   <p className="text-sm text-[#3f3f50]">
                     Record or upload photos and video, or write words. Save Draft so you can come back.{' '}
                     <a href="/record-and-upload-content" className="text-[#3730a3] hover:text-[#312e81] underline">
@@ -168,12 +168,12 @@ export default function HomePage() {
                     </a>
                   </p>
                 </div>
-                <div className="p-5 rounded-2xl bg-white border border-[#e4e4ef] shadow-sm">
-                  <h3 className="font-semibold text-[#1c1b2e] mb-2">Platform formatting</h3>
+                <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#e4e4ef] shadow-sm">
+                  <h3 className="font-semibold text-[#1c1b2e]">Platform formatting</h3>
                   <p className="text-sm text-[#3f3f50]">Pick a platform, preview formatted copy, and copy it. Formatted output is not saved to your library.</p>
                 </div>
-                <div className="p-5 rounded-2xl bg-white border border-[#e4e4ef] shadow-sm">
-                  <h3 className="font-semibold text-[#1c1b2e] mb-2">AI Coach — account required</h3>
+                <div className="px-2.5 py-1.5 rounded-lg bg-white border border-[#e4e4ef] shadow-sm">
+                  <h3 className="font-semibold text-[#1c1b2e]">AI Coach — account required</h3>
                   <p className="text-sm text-[#3f3f50]">Groq AI runs under AI Coach. Create a free account to use it — captions, drafts, and tips. Advanced AI on paid plans shortly.</p>
                 </div>
               </div>
@@ -202,29 +202,29 @@ export default function HomePage() {
           {/* Pricing hidden until launch — see EarlyAccessBanner */}
 
           {/* Trust + FAQ */}
-          <section className="py-16 px-6 bg-white">
+          <section className="py-8 px-6 bg-white">
             <div className="max-w-4xl mx-auto">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div className="text-center rounded-2xl border border-[#e4e4ef] bg-[#f6f7fb] p-5">
-                  <h3 className="font-semibold text-[#1c1b2e] mb-1">Built for creators</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-1 mb-4">
+                <div className="text-center rounded-lg border border-[#e4e4ef] bg-[#f6f7fb] px-2.5 py-1.5">
+                  <h3 className="font-semibold text-[#1c1b2e]">Built for creators</h3>
                   <p className="text-sm text-[#3f3f50]">Independent creators, teams, and agencies managing content end-to-end.</p>
                 </div>
-                <div className="text-center rounded-2xl border border-[#e4e4ef] bg-[#f6f7fb] p-5">
-                  <h3 className="font-semibold text-[#1c1b2e] mb-1">Free while we build</h3>
+                <div className="text-center rounded-lg border border-[#e4e4ef] bg-[#f6f7fb] px-2.5 py-1.5">
+                  <h3 className="font-semibold text-[#1c1b2e]">Free while we build</h3>
                   <p className="text-sm text-[#3f3f50]">Create an account to use Documents and AI Coach free (Groq under AI Coach). Advanced AI on paid plans shortly.</p>
                 </div>
-                <div className="text-center rounded-2xl border border-[#e4e4ef] bg-[#f6f7fb] p-5">
-                  <h3 className="font-semibold text-[#1c1b2e] mb-1">Clear updates</h3>
+                <div className="text-center rounded-lg border border-[#e4e4ef] bg-[#f6f7fb] px-2.5 py-1.5">
+                  <h3 className="font-semibold text-[#1c1b2e]">Clear updates</h3>
                   <p className="text-sm text-[#3f3f50]">We document what is live, avoid hype, and keep plan details current.</p>
                 </div>
               </div>
 
-              <div className="border-t border-[#e4e4ef] pt-12">
-                <h2 className="text-2xl font-bold text-center mb-8 text-[#1c1b2e]">Frequently asked questions</h2>
+              <div className="border-t border-[#e4e4ef] pt-4">
+                <h2 className="text-2xl font-bold text-center mb-3 text-[#1c1b2e]">Frequently asked questions</h2>
                 <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageJsonLd(HOMEPAGE_FAQ_PAIRS)) }} />
-                <dl className="space-y-5 text-[#3f3f50] text-sm max-w-2xl mx-auto">
+                <dl className="space-y-1 text-[#3f3f50] text-sm max-w-2xl mx-auto">
                   {HOMEPAGE_FAQ_PAIRS.map((item) => (
-                    <div key={item.question} className="rounded-2xl border border-[#e4e4ef] bg-[#f6f7fb] p-5">
+                    <div key={item.question} className="rounded-lg border border-[#e4e4ef] bg-[#f6f7fb] px-2.5 py-1.5">
                       <dt className="font-semibold text-[#1c1b2e]">{item.question}</dt>
                       <dd className="mt-1 text-[#3f3f50]">{item.answer}</dd>
                     </div>
