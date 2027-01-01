@@ -81,9 +81,6 @@ export default function HomePage() {
                     </a>
                   ))}
                 </div>
-                <p className="mt-3 text-center text-sm text-[#3f3f50]">
-                  Tap a version to open it in Browse app. No signup.
-                </p>
               </div>
               <div className="mb-10 max-w-2xl mx-auto rounded-2xl border border-[#c7d2fe] bg-[#eef2ff] px-6 py-5 shadow-sm">
                 <p className="text-lg font-semibold text-[#312e81]">One draft, many platforms.</p>
