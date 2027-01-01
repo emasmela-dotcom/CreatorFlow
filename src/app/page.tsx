@@ -54,6 +54,9 @@ export default function HomePage() {
               </h1>
               <p className="text-xl md:text-2xl mb-6 text-[#3f3f50]">Stop juggling apps. Start growing.</p>
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
+                Make the content once. CreatorFlow365 adjusts it so it’s ready for that platform’s specifications, then you post.
+              </p>
+              <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
                 CreatorFlow365 is a repurposing tool. One piece of content gets a new shape so each platform can accept it.
               </p>
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
