@@ -84,7 +84,7 @@ export default function HomePage() {
               <div className="mb-4 max-w-2xl mx-auto rounded-lg border border-[#c7d2fe] bg-[#eef2ff] px-2.5 py-1.5 shadow-sm">
                 <p className="text-lg font-semibold text-[#312e81]">One draft, many platforms.</p>
                 <p className="mt-1 text-sm text-[#1c1b2e] leading-snug">
-                  Save your original. Format it for every platform we support. Copy and post.
+                  Documents: Save your original. Format it for every platform we support. Copy and post.
                 </p>
                 <p className="mt-1 text-sm text-[#1c1b2e] leading-snug">
                   <strong className="text-[#1c1b2e]">Create a free account to use AI Coach</strong> — Groq AI runs under AI Coach. Captions and quick tips. No per-word fees. Advanced AI on paid plans shortly.
