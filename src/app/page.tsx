@@ -54,7 +54,7 @@ export default function HomePage() {
               </h1>
               <p className="text-xl md:text-2xl mb-6 text-[#3f3f50]">Stop juggling apps. Start growing.</p>
               <p className="text-lg md:text-xl text-[#1c1b2e] mb-6 max-w-2xl mx-auto leading-relaxed">
-                Make the content once. CreatorFlow365 adjusts it so it’s ready for that platform’s specifications, then you post.
+                Make the content once. CreatorFlow365 adjusts it so it’s ready for the platform’s specifications, then you post.
               </p>
               <div className="mb-3 max-w-2xl mx-auto rounded-lg border border-[#e4e4ef] bg-white px-2.5 py-1.5 shadow-sm text-left">
                 <p className="text-lg font-semibold text-[#312e81]">Your content. Your way.</p>
