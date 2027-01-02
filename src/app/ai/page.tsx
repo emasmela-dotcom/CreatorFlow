@@ -112,6 +112,18 @@ export default function AIPage() {
         </div>
       </section>
 
+      {/* Claude */}
+      <section className="mx-auto max-w-3xl px-6 pb-10">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 sm:p-10">
+          <h2 className="text-xl font-semibold text-white">
+            Claude — for paying members.
+          </h2>
+          <p className="mt-4 leading-relaxed text-slate-300">
+            Type what you want. Get a draft you can edit.
+          </p>
+        </div>
+      </section>
+
       {/* How AI usage works */}
       <section className="mx-auto max-w-3xl px-6 pb-10">
         <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8 sm:p-10">
